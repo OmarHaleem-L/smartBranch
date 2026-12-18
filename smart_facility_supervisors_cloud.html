@@ -1,0 +1,3147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Facility | نظام إدارة الخدمات العامة — المشرفين</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #0284c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --info: #2563eb;
+      --info-bg: #dbeafe;
+      --purple: #7c3aed;
+      --purple-bg: #ede9fe;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, "Cairo", "Tajawal", Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* ===== LOGIN SCREEN ===== */
+    #login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #0f766e 0%, #0f172a 100%);
+    }
+
+    .login-card {
+      background: var(--card);
+      width: 100%;
+      max-width: 420px;
+      border-radius: 20px;
+      padding: 34px 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    .login-logo {
+      width: 68px;
+      height: 68px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 32px;
+      font-weight: bold;
+    }
+
+    .login-card h1 {
+      font-size: 22px;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .login-card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      text-align: right;
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.2s, opacity 0.2s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); }
+    .btn-danger:hover { background: #fecaca; }
+    .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-block { width: 100%; }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+
+    .login-error {
+      background: var(--danger-bg);
+      color: var(--danger);
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    /* ===== MAIN APP ===== */
+    #app-screen {
+      display: none;
+      padding-bottom: 84px;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #0f766e, #115e59);
+      color: #fff;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .user-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .user-meta h2 {
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .user-branch-line {
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0.96;
+    }
+
+    .user-badge {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .cloud-pill {
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .meta-sub {
+      font-size: 12px;
+      opacity: 0.88;
+      margin-top: 2px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-actions .btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      padding: 7px 12px;
+      font-size: 12.5px;
+    }
+
+    .topbar-actions .btn:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    /* Desktop Tabs */
+    .nav-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 84px;
+      z-index: 90;
+    }
+
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      padding: 10px 20px;
+      overflow-x: auto;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-tab:hover { background: #f1f5f9; color: var(--text); }
+    .nav-tab.active { background: var(--primary-light); color: var(--primary-dark); }
+
+    /* Container */
+    .container {
+      max-width: 1180px;
+      margin: 22px auto;
+      padding: 0 18px;
+    }
+
+    .tab-pane { display: none; animation: fadeIn 0.22s ease; }
+    .tab-pane.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .stat-top { display: flex; align-items: center; justify-content: space-between; }
+    .stat-icon {
+      width: 40px; height: 40px; border-radius: 11px;
+      display: flex; align-items: center; justify-content: center; font-size: 20px;
+    }
+    .stat-label { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .stat-value { font-size: 26px; font-weight: 800; color: var(--text); }
+    .stat-sub { font-size: 12px; color: var(--muted); }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+
+    .inline-input-row { display: flex; gap: 10px; align-items: stretch; }
+    .inline-input-row input { flex: 1; }
+    .inline-input-row .btn { white-space: nowrap; min-width: 110px; }
+    .inline-qty { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; }
+
+    .log-list { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .log-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: #f8fafc; border: 1px solid var(--border); padding: 10px 14px;
+      border-radius: 10px; font-size: 13.5px;
+    }
+    .log-item-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 13.5px; }
+    thead { background: #f8fafc; }
+    th, td { padding: 12px 14px; text-align: right; border-bottom: 1px solid var(--border); }
+    th { font-weight: 700; color: var(--muted); font-size: 12.5px; }
+    tbody tr:hover { background: #f8fafc; }
+    tbody tr:last-child td { border-bottom: none; }
+
+    /* Badges */
+    .badge {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; white-space: nowrap;
+    }
+    .badge-success { background: var(--success-bg); color: var(--success); }
+    .badge-warning { background: var(--warning-bg); color: var(--warning); }
+    .badge-danger  { background: var(--danger-bg); color: var(--danger); }
+    .badge-info    { background: var(--info-bg); color: var(--info); }
+    .badge-purple  { background: var(--purple-bg); color: var(--purple); }
+    .badge-muted   { background: #e2e8f0; color: #475569; }
+
+    /* Quick template chips */
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .chip {
+      background: #f1f5f9; border: 1px solid var(--border); color: var(--text);
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; cursor: pointer; transition: all 0.15s;
+    }
+    .chip:hover { background: var(--primary-light); border-color: var(--primary); color: var(--primary-dark); }
+
+    .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .empty-state { text-align: center; padding: 22px 14px; color: var(--muted); font-size: 13.5px; }
+
+    #toast {
+      position: fixed; bottom: 84px; left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a; color: #fff; padding: 11px 20px;
+      border-radius: 999px; font-size: 13.5px; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: all 0.25s; z-index: 999;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .mobile-nav {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0;
+      background: #fff; border-top: 1px solid var(--border); z-index: 120;
+      padding: 6px 6px; box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.06);
+    }
+    .mobile-nav-inner { display: flex; overflow-x: auto; gap: 4px; padding-bottom: 2px; scrollbar-width: none; }
+    .mobile-nav-inner::-webkit-scrollbar { display: none; }
+
+    .notif-btn { position: relative; }
+    .notif-badge {
+      position: absolute; top: -5px; left: -5px; background: #ef4444; color: #fff;
+      font-size: 11px; font-weight: 800; min-width: 20px; height: 20px; border-radius: 999px;
+      display: none; align-items: center; justify-content: center; padding: 0 5px;
+      box-shadow: 0 2px 6px rgba(239, 68, 68, 0.45); animation: pulseBadge 1.8s infinite;
+    }
+    .notif-badge.show { display: inline-flex; }
+    @keyframes pulseBadge {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    #reminder-banner {
+      display: none; background: linear-gradient(90deg, #b45309, #d97706); color: #fff;
+      padding: 12px 18px; box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
+      position: sticky; top: 84px; z-index: 95;
+    }
+    #reminder-banner.show { display: block; }
+    .reminder-banner-inner {
+      max-width: 1180px; margin: 0 auto; display: flex;
+      align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      z-index: 300; align-items: flex-start; justify-content: center;
+      padding: 60px 16px 20px; overflow-y: auto;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal-box {
+      background: #fff; width: 100%; max-width: 560px; border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25); overflow: hidden; animation: fadeIn 0.2s ease;
+    }
+    .modal-header {
+      background: var(--primary); color: #fff; padding: 16px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .modal-body { padding: 16px 20px; max-height: 75vh; overflow-y: auto; }
+
+    .notif-item {
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+      margin-bottom: 10px; background: #fff; transition: background 0.15s;
+    }
+    .notif-item.unread {
+      background: #f0fdfa; border-color: #99f6e4; border-right: 4px solid var(--primary);
+    }
+    .notif-item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+
+    .inst-card {
+      border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+      margin-bottom: 12px; background: #f8fafc;
+    }
+    .inst-card.urgent { border-right: 4px solid var(--danger); background: #fef2f2; }
+    .inst-card.important { border-right: 4px solid var(--warning); background: #fffbeb; }
+
+    .shift-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255, 255, 255, 0.16); padding: 4px 10px;
+      border-radius: 10px; font-size: 12.5px;
+    }
+    .shift-pill select {
+      background: rgba(15, 23, 42, 0.35); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3); padding: 4px 8px;
+      border-radius: 8px; font-size: 12.5px; font-weight: 700; width: auto;
+    }
+    .shift-pill select option { color: #0f172a; background: #fff; }
+
+    .export-preview-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px; margin: 16px 0;
+    }
+    .export-sheet-box {
+      background: #f8fafc; border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 14px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .export-sheet-box .sheet-name { font-weight: 800; font-size: 13.5px; color: var(--primary-dark); }
+    .export-sheet-box .sheet-count { font-size: 20px; font-weight: 800; color: var(--text); }
+    .export-sheet-box .sheet-desc { font-size: 11.5px; color: var(--muted); }
+
+    .m-tab {
+      border: none; background: transparent; color: var(--muted); padding: 6px 8px;
+      min-width: 72px; flex-shrink: 0; border-radius: 10px; font-size: 10.5px;
+      font-weight: 700; display: flex; flex-direction: column; align-items: center;
+      gap: 2px; cursor: pointer;
+    }
+    .m-tab span.ico { font-size: 17px; }
+    .m-tab.active { color: var(--primary); background: var(--primary-light); }
+
+    @media (max-width: 768px) {
+      .nav-bar { display: none; }
+      .mobile-nav { display: block; }
+      .topbar { padding: 12px 14px; }
+      .user-meta h2 { font-size: 15px; }
+      .container { padding: 0 12px; margin-top: 14px; }
+      .card { padding: 15px; }
+      .inline-input-row { flex-direction: column; }
+    }
+
+    @media print {
+      .nav-bar, .mobile-nav, .topbar-actions, .no-print { display: none !important; }
+      #app-screen { padding-bottom: 0; }
+      .tab-pane { display: block !important; page-break-inside: avoid; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: 1px solid #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= LOGIN SCREEN ================= -->
+  <section id="login-screen">
+    <div class="login-card">
+      <div class="login-logo">SF</div>
+      <h1>Smart Facility</h1>
+      <p>نظام إدارة الخدمات العامة والنظافة — بوابة المشرفين</p>
+
+      <div id="login-error" class="login-error">كود المشرف أو كلمة المرور غير صحيحة</div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-code">كود المشرف (أرقام فقط)</label>
+          <input type="text" id="login-code" inputmode="numeric" pattern="[0-9]+" placeholder="أدخل كود المشرف" required />
+        </div>
+        <div class="form-group">
+          <label for="login-pass">كلمة المرور (أرقام فقط)</label>
+          <input type="password" id="login-pass" inputmode="numeric" pattern="[0-9]+" placeholder="••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">تسجيل الدخول</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= MAIN APP ================= -->
+  <section id="app-screen">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="user-meta user-stack">
+          <h2>
+            <span id="hdr-user">عمر أبو شبانة</span>
+            <span class="user-badge" id="hdr-code">كود: 21672</span>
+          </h2>
+          <div id="hdr-branch" class="user-branch-line">📍 فرع دمياط الجديدة</div>
+          <div class="meta-sub">
+            <span id="hdr-date">📅 --</span>
+            <span id="hdr-time">🕒 --</span>
+            <span id="cloud-status-pill" class="cloud-pill">☁️ محلي فقط</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="shift-pill">
+            <span>الوردية النشطة:</span>
+            <select id="active-shift-select" onchange="setActiveShift(this.value)">
+              <option value="الوردية الصباحية">☀️ الوردية الصباحية</option>
+              <option value="الوردية المسائية">🌆 الوردية المسائية</option>
+              <option value="الوردية الليلية">🌙 الوردية الليلية</option>
+              <option value="سهرة تنظيف عميق">✨ سهرة تنظيف عميق</option>
+            </select>
+          </div>
+          <button class="btn" onclick="openCloudModal()">☁️ السحابة</button>
+          <button class="btn notif-btn" onclick="openNotificationsModal()">
+            🔔 الإشعارات
+            <span id="notif-badge" class="notif-badge">0</span>
+          </button>
+          <button class="btn" onclick="window.print()">🖨️ طباعة</button>
+          <button class="btn" onclick="clearCurrentDayData()">🗑️ تصفير اليوم</button>
+          <button class="btn" onclick="logout()">🚪 خروج</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Live Scheduled Reminder Alert Banner -->
+    <div id="reminder-banner" class="no-print">
+      <div class="reminder-banner-inner">
+        <div>
+          <strong>⏰ تنبيه دوري مجدول: </strong>
+          <span id="reminder-banner-text"></span>
+        </div>
+        <button class="btn btn-sm" style="background:rgba(255,255,255,0.22); color:#fff;" onclick="dismissReminderBanner()">✅ تم الاطلاع والتنفيذ</button>
+      </div>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <nav class="nav-bar">
+      <div class="nav-inner">
+        <button class="nav-tab active" data-tab="dashboard" onclick="switchTab('dashboard')">📊 الرئيسية</button>
+        <button class="nav-tab" data-tab="consumables" onclick="switchTab('consumables')">🧴 تسجيل المستهلكات</button>
+        <button class="nav-tab" data-tab="shift" onclick="switchTab('shift')">👷 تسجيل الوردية</button>
+        <button class="nav-tab" data-tab="machines" onclick="switchTab('machines')">⚙️ الماكينات</button>
+        <button class="nav-tab" data-tab="rounds" onclick="switchTab('rounds')">📝 تقرير المرور</button>
+        <button class="nav-tab" data-tab="instructions" onclick="switchTab('instructions')">📢 تعليمات واستفسارات</button>
+        <button class="nav-tab" data-tab="hr-actions" onclick="switchTab('hr-actions')">⭐ المكافآت والجزاءات</button>
+        <button class="nav-tab" data-tab="export" onclick="switchTab('export')">📥 تصدير التقرير</button>
+      </div>
+    </nav>
+
+    <main class="container">
+
+      <!-- ===== TAB 1: DASHBOARD ===== -->
+      <div id="tab-dashboard" class="tab-pane active">
+        <div class="card no-print" style="padding:14px 18px; margin-bottom:16px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <strong style="font-size:14px;">📅 تاريخ العمل والأرشفة:</strong>
+              <input type="date" id="work-date-input" style="width:auto; padding:7px 12px;" onchange="changeWorkDate(this.value)" />
+              <button type="button" class="btn btn-outline btn-sm" onclick="jumpToToday()">اليوم</button>
+            </div>
+            <div id="saved-dates-quick" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:12px; color:var(--muted);"></div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">المستهلكات المسجلة</span>
+              <div class="stat-icon" style="background: var(--info-bg); color: var(--info);">🧴</div>
+            </div>
+            <div class="stat-value" id="stat-consumables">0</div>
+            <div class="stat-sub" id="stat-consumables-sub">عملية صرف مسجلة</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">العمالة والحضور</span>
+              <div class="stat-icon" style="background: var(--success-bg); color: var(--success);">👷</div>
+            </div>
+            <div class="stat-value" id="stat-workers">0 / 15</div>
+            <div class="stat-sub" id="stat-workers-sub">حاضر من إجمالي قوة الفرع</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">حالة الماكينات</span>
+              <div class="stat-icon" style="background: var(--warning-bg); color: var(--warning);">⚙️</div>
+            </div>
+            <div class="stat-value" id="stat-machines">0</div>
+            <div class="stat-sub" id="stat-machines-sub">0 شغالة | 0 عطل | 0 كهنة</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">الأقسام المخدومة</span>
+              <div class="stat-icon" style="background: var(--purple-bg); color: var(--purple);">🏪</div>
+            </div>
+            <div class="stat-value" id="stat-depts">0</div>
+            <div class="stat-sub">من إجمالي 17 قسم بالماركت</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">تسجيلات المرور</span>
+              <div class="stat-icon" style="background: var(--primary-light); color: var(--primary);">📝</div>
+            </div>
+            <div class="stat-value" id="stat-rounds">0</div>
+            <div class="stat-sub">استجابات، مرور أقسام، جودة وزيارات</div>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🧴 آخر المستهلكات المصروفة</div>
+              <button class="btn btn-outline btn-sm no-print" onclick="switchTab('consumables')">إضافة صرف</button>
+            </div>
+            <div id="dash-recent-consumables"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📋 آخر تقارير الورديات</div>
+              <button class="btn btn-outline btn-sm no-print" onclick="switchTab('shift')">تسجيل وردية</button>
+            </div>
+            <div id="dash-recent-shifts"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== TAB 2: CONSUMABLES ===== -->
+      <div id="tab-consumables" class="tab-pane">
+        <div class="card no-print">
+          <div class="card-header">
+            <div class="card-title">🧴 تسجيل صرف مستهلكات / مواد كيماوية</div>
+          </div>
+          <form id="consumable-form" class="form-grid">
+            <div class="form-group" style="margin:0;">
+              <label for="cons-item">اسم المادة</label>
+              <select id="cons-item" required>
+                <option value="">-- اختر المادة --</option>
+                <option>صابون ارضيات 20لتر</option>
+                <option>صابون بدون رغوه *20لتر</option>
+                <option>معطر حمامات 20 لتر</option>
+                <option>معطر ارضيات 20 لتر</option>
+                <option>منظف وملمع زجاج 10لتر</option>
+                <option>ملمع استانلس 10لتر-خدمات</option>
+                <option>ملمع رخام 20لتر-خدمات</option>
+                <option>كلور خام 20لتر</option>
+                <option>ديتول 10لتر</option>
+                <option>صابون سائل بدون رائحة 20لتر</option>
+                <option>توفا جارد كحول 20 لتر</option>
+                <option>اورجا سوب ماكس صابون متعدد الاغراض بالوزن</option>
+                <option>اورجا ديجروسيف بالوزن</option>
+                <option>اورجا كاليس بالوزن</option>
+                <option>اورجا اوفن بالوزن</option>
+                <option>اورجا باك بالوزن</option>
+                <option>اورجا ديتوكس بالوزن</option>
+                <option>اورجا درين بالوزن</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin:0;">
+              <label>الكمية والوحدة</label>
+              <div class="inline-qty">
+                <input type="number" id="cons-qty" step="any" min="0.01" placeholder="الكمية" required />
+                <select id="cons-unit">
+                  <option value="مللي">مللي</option>
+                  <option value="لتر">لتر</option>
+                  <option value="كيلو">كيلو</option>
+                  <option value="جرام">جرام</option>
+                  <option value="عدد">عدد / رول</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin:0;">
+              <label for="cons-dept">القسم</label>
+              <select id="cons-dept" required>
+                <option value="">-- اختر القسم --</option>
+                <option>البقالة الوزن</option>
+                <option>الدواجن الفريش</option>
+                <option>الجزارة البلدى</option>
+                <option>الجزارة المجمدة</option>
+                <option>اسماك</option>
+                <option>مخبوزات</option>
+                <option>وجبات جاهزة</option>
+                <option>بقاله معبأه</option>
+                <option>مجمدات</option>
+                <option>عطارة</option>
+                <option>خضار وفاكهة</option>
+                <option>العصائر الفريش</option>
+                <option>المكاتب الادارية</option>
+                <option>منطقة الاستلامات</option>
+                <option>الحمامات واللواكر</option>
+                <option>الكافيتريا</option>
+                <option>الماركت</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin:0;">
+              <label for="cons-note">ملاحظات (اختياري)</label>
+              <input type="text" id="cons-note" placeholder="مثال: تنظيف عميق للمبردات" />
+            </div>
+
+            <div>
+              <button type="submit" class="btn btn-primary btn-block">➕ تسجيل الصرف</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📑 سجل المستهلكات المصروفة</div>
+            <span class="badge badge-info" id="cons-count-badge">0 عملية</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>المادة</th>
+                  <th>الكمية</th>
+                  <th>القسم</th>
+                  <th>الوقت</th>
+                  <th>ملاحظات</th>
+                  <th class="no-print">إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="consumables-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== TAB 3: SHIFT & ATTENDANCE ===== -->
+      <div id="tab-shift" class="tab-pane">
+        <div class="card no-print">
+          <div class="card-header">
+            <div class="card-title">👷 تسجيل الوردية وحضور العمال</div>
+          </div>
+
+          <div class="form-group" style="max-width: 360px;">
+            <label for="shift-type">نوع الوردية</label>
+            <select id="shift-type" onchange="setActiveShift(this.value)">
+              <option value="الوردية الصباحية">☀️ الوردية الصباحية</option>
+              <option value="الوردية المسائية">🌆 الوردية المسائية</option>
+              <option value="الوردية الليلية">🌙 الوردية الليلية</option>
+              <option value="سهرة تنظيف عميق">✨ سهرة تنظيف عميق</option>
+            </select>
+          </div>
+
+          <div class="form-grid" style="background:#f8fafc; padding:16px; border-radius:12px; border:1px solid var(--border); margin-bottom:18px;">
+            <div class="form-group" style="margin:0;">
+              <label for="worker-select">اختر اسم العامل</label>
+              <select id="worker-select">
+                <option value="">-- اختر العامل --</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin:0;">
+              <label for="worker-status">حالة العامل</label>
+              <select id="worker-status">
+                <option value="حضور">حضور</option>
+                <option value="تأخير">تأخير</option>
+                <option value="إذن">إذن</option>
+                <option value="غياب">غياب</option>
+                <option value="إجازة">إجازة</option>
+                <option value="مرضي">مرضي</option>
+                <option value="مأمورية">مأمورية</option>
+              </select>
+            </div>
+
+            <div>
+              <button type="button" class="btn btn-primary btn-block" onclick="addWorkerToShift()">➕ إضافة العامل للوردية</button>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 18px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <strong style="font-size:14.5px;">العمال المسجلين في الوردية الحالية</strong>
+              <span class="badge badge-success" id="current-shift-count">0 عمال</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>اسم العامل</th>
+                    <th>الكود</th>
+                    <th>الحالة</th>
+                    <th class="no-print">حذف</th>
+                  </tr>
+                </thead>
+                <tbody id="current-shift-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="shift-report">تقرير الوردية</label>
+            <div class="chips">
+              <button type="button" class="chip" onclick="appendTemplate('تم حضور الوردية بالكامل وتم المرور على جميع الأقسام والوضع مستقر.')">✅ مرور واستقرار كامل</button>
+              <button type="button" class="chip" onclick="appendTemplate('تم استلام الوردية وجاري متابعة نظافة الممرات والجزارة والألبان.')">🔄 استلام ومتابعة</button>
+              <button type="button" class="chip" onclick="appendTemplate('تم تنفيذ سهرة تنظيف عميق للأرضيات والثلاجات والمخازن بنجاح.')">✨ تنظيف عميق</button>
+            </div>
+            <textarea id="shift-report" rows="3" placeholder="اكتب تقرير الوردية والملاحظات الهامة هنا..."></textarea>
+          </div>
+
+          <button type="button" class="btn btn-primary" onclick="saveShiftRecord()">💾 اعتماد وحفظ الوردية</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📋 سجل الورديات المعتمدة</div>
+            <span class="badge badge-purple" id="shifts-count-badge">0 وردية</span>
+          </div>
+          <div id="saved-shifts-list"></div>
+        </div>
+      </div>
+
+      <!-- ===== TAB 4: MACHINES ===== -->
+      <div id="tab-machines" class="tab-pane">
+        <div class="card no-print">
+          <div class="card-header">
+            <div class="card-title">⚙️ تسجيل / تحديث حالة ماكينة</div>
+          </div>
+          <form id="machine-form" class="form-grid">
+            <div class="form-group" style="margin:0;">
+              <label for="mach-name">اسم الماكينة</label>
+              <select id="mach-name" required>
+                <option value="">-- اختر الماكينة --</option>
+                <option>رايد أون</option>
+                <option>توينتك</option>
+                <option>هوفر</option>
+                <option>ماكينة ضغط مياة محلية الصنع</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin:0;">
+              <label for="mach-status">الحالة</label>
+              <select id="mach-status">
+                <option value="شغالة">شغالة</option>
+                <option value="عطل">عطل</option>
+                <option value="كهنة">كهنة</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin:0;">
+              <label for="mach-ticket">رقم البلاغ</label>
+              <input type="text" id="mach-ticket" placeholder="مثال: 45210" />
+            </div>
+
+            <div class="form-group" style="margin:0;">
+              <label for="mach-note">سبب العطل / ملاحظات</label>
+              <input type="text" id="mach-note" placeholder="مثال: تحتاج تغيير كاوتش مساحات" />
+            </div>
+
+            <div>
+              <button type="submit" class="btn btn-primary btn-block">➕ تسجيل الماكينة</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">⚙️ قائمة الماكينات وحالتها</div>
+            <span class="badge badge-warning" id="machines-summary-badge">شغالة: 0 | عطل: 0 | كهنة: 0</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>اسم الماكينة</th>
+                  <th>الحالة الحالية</th>
+                  <th class="no-print">تغيير الحالة</th>
+                  <th>رقم البلاغ</th>
+                  <th>سبب العطل / ملاحظات</th>
+                  <th class="no-print">حذف</th>
+                </tr>
+              </thead>
+              <tbody id="machines-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== TAB 5: ROUNDS REPORT (تقرير المرور) ===== -->
+      <div id="tab-rounds" class="tab-pane">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">⚡ تسجيل الاستجابات السريعة</div>
+            <span class="badge badge-info" id="qr-count-badge">0 تسجيل</span>
+          </div>
+          <div class="inline-input-row no-print">
+            <input type="text" id="quick-response-input" placeholder="اكتب تفاصيل الاستجابة السريعة..." />
+            <button type="button" class="btn btn-primary" onclick="addQuickResponse()">إدخال</button>
+          </div>
+          <div id="quick-responses-list" class="log-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🤝 ملاحظات دعم الإدارة</div>
+            <span class="badge badge-purple" id="mgmt-count-badge">0 ملاحظة</span>
+          </div>
+          <div class="inline-input-row no-print">
+            <input type="text" id="mgmt-support-input" placeholder="اكتب ملاحظات دعم الإدارة..." />
+            <button type="button" class="btn btn-primary" onclick="addMgmtSupport()">إدخال</button>
+          </div>
+          <div id="mgmt-support-list" class="log-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🏪 قائمة المرور على الأقسام</div>
+            <span class="badge badge-success" id="dept-rounds-badge">0 قسم</span>
+          </div>
+          <form id="dept-round-form" class="form-grid no-print" style="margin-bottom: 16px;">
+            <div class="form-group" style="margin:0;">
+              <label for="round-dept">اختر القسم</label>
+              <select id="round-dept" required>
+                <option value="">-- اختر القسم --</option>
+                <option>البقالة الوزن</option>
+                <option>الدواجن الفريش</option>
+                <option>الجزارة البلدى</option>
+                <option>الجزارة المجمدة</option>
+                <option>اسماك</option>
+                <option>مخبوزات</option>
+                <option>وجبات جاهزة</option>
+                <option>بقاله معبأه</option>
+                <option>مجمدات</option>
+                <option>عطارة</option>
+                <option>خضار وفاكهة</option>
+                <option>العصائر الفريش</option>
+                <option>المكاتب الادارية</option>
+                <option>منطقة الاستلامات</option>
+                <option>الحمامات واللواكر</option>
+                <option>الكافيتريا</option>
+                <option>الماركت</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0; grid-column: span 2;">
+              <label for="round-result">نتيجة المرور</label>
+              <input type="text" id="round-result" placeholder="اكتب نتيجة المرور على القسم..." required />
+            </div>
+            <div>
+              <button type="submit" class="btn btn-primary btn-block">إدخال</button>
+            </div>
+          </form>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>القسم</th>
+                  <th>نتيجة المرور</th>
+                  <th>الوقت</th>
+                  <th class="no-print">حذف</th>
+                </tr>
+              </thead>
+              <tbody id="dept-rounds-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">✅ مرور الجودة (لفة التحقق)</div>
+            <span class="badge badge-warning" id="quality-rounds-badge">0 سجل</span>
+          </div>
+          <form id="quality-round-form" class="form-grid no-print" style="margin-bottom: 16px;">
+            <div class="form-group" style="margin:0;">
+              <label for="qual-check">هل تمت لفة تحقق؟</label>
+              <select id="qual-check" onchange="toggleQualityFields()">
+                <option value="نعم">نعم — تمت لفة تحقق</option>
+                <option value="لا">لا — لم تتم</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin:0;">
+              <label for="qual-has-comments">هل يوجد كومنتات؟</label>
+              <select id="qual-has-comments" onchange="toggleQualityFields()">
+                <option value="لا">لا — بدون كومنتات</option>
+                <option value="نعم">نعم — يوجد كومنتات</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin:0;">
+              <label for="qual-area">الكومنتات تخص أنهي حتة في الماركت؟</label>
+              <select id="qual-area">
+                <option value="-">-- لا يوجد / عام --</option>
+                <option>البقالة الوزن</option>
+                <option>الدواجن الفريش</option>
+                <option>الجزارة البلدى</option>
+                <option>الجزارة المجمدة</option>
+                <option>اسماك</option>
+                <option>مخبوزات</option>
+                <option>وجبات جاهزة</option>
+                <option>بقاله معبأه</option>
+                <option>مجمدات</option>
+                <option>عطارة</option>
+                <option>خضار وفاكهة</option>
+                <option>العصائر الفريش</option>
+                <option>المكاتب الادارية</option>
+                <option>منطقة الاستلامات</option>
+                <option>الحمامات واللواكر</option>
+                <option>الكافيتريا</option>
+                <option>الماركت</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin:0;">
+              <label for="qual-details">تفاصيل الكومنتات / الملاحظات</label>
+              <input type="text" id="qual-details" placeholder="اكتب تفاصيل الكومنتات إن وجدت..." />
+            </div>
+
+            <div>
+              <button type="submit" class="btn btn-primary btn-block">إدخال</button>
+            </div>
+          </form>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>لفة التحقق</th>
+                  <th>يوجد كومنتات؟</th>
+                  <th>المكان بالماركت</th>
+                  <th>التفاصيل</th>
+                  <th>الوقت</th>
+                  <th class="no-print">حذف</th>
+                </tr>
+              </thead>
+              <tbody id="quality-rounds-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🏛️ الزيارات المركزية والهيئات</div>
+            <span class="badge badge-danger" id="central-visits-badge">0 زيارة</span>
+          </div>
+          <form id="central-visit-form" class="form-grid no-print" style="margin-bottom: 16px;">
+            <div class="form-group" style="margin:0;">
+              <label for="visit-entity">الجهة الزائرة</label>
+              <select id="visit-entity" required>
+                <option value="">-- اختر الجهة الزائرة --</option>
+                <option>إدارة الخدمات المركزية</option>
+                <option>إدارة الجودة المركزية</option>
+                <option>زيارة هيئة أمن وسلامة الغذاء</option>
+                <option>زيارة هيئة البيئة والجهاز</option>
+                <option>زيارة إدارة السلامة والصحة المهنية المركزية</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0; grid-column: span 2;">
+              <label for="visit-notes">ملاحظات / نتيجة الزيارة</label>
+              <input type="text" id="visit-notes" placeholder="اكتب تفاصيل الزيارة وأي ملاحظات أو توصيات..." required />
+            </div>
+            <div>
+              <button type="submit" class="btn btn-primary btn-block">إدخال</button>
+            </div>
+          </form>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>الجهة الزائرة</th>
+                  <th>ملاحظات / نتيجة الزيارة</th>
+                  <th>الوقت</th>
+                  <th class="no-print">حذف</th>
+                </tr>
+              </thead>
+              <tbody id="central-visits-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🚛 تقرير عربية محطة الكرتون</div>
+            <span class="badge badge-info" id="carton-truck-badge">0 سجل</span>
+          </div>
+          <form id="carton-truck-form" class="form-grid no-print" style="margin-bottom: 16px;">
+            <div class="form-group" style="margin:0;">
+              <label for="carton-arrived">وصول عربية تحميل الكارتون</label>
+              <select id="carton-arrived" onchange="toggleCartonArrivalDate()" required>
+                <option value="تم الوصول">نعم — تم الوصول</option>
+                <option value="لم تصل بعد">لا — لم تصل بعد</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label for="carton-req-date">تاريخ طلب العربية</label>
+              <input type="date" id="carton-req-date" required />
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label for="carton-arr-date">تاريخ وصول العربية</label>
+              <input type="date" id="carton-arr-date" />
+            </div>
+            <div>
+              <button type="submit" class="btn btn-primary btn-block">إدخال</button>
+            </div>
+          </form>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>وصول عربية تحميل الكارتون</th>
+                  <th>تاريخ طلب العربية</th>
+                  <th>تاريخ وصول العربية</th>
+                  <th>وقت التسجيل</th>
+                  <th class="no-print">حذف</th>
+                </tr>
+              </thead>
+              <tbody id="carton-truck-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== TAB 6: INSTRUCTIONS & INQUIRIES ===== -->
+      <div id="tab-instructions" class="tab-pane">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📢 تعليمات وقرارات الإدارة</div>
+            <span class="badge badge-info" id="inst-count-badge">0 تعليمة</span>
+          </div>
+          <div id="instructions-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">💬 الاستفسارات والتبليغات المباشرة</div>
+            <span class="badge badge-purple" id="inq-count-badge">0 استفسار</span>
+          </div>
+
+          <form id="inquiry-form" class="form-grid no-print" style="background:#f8fafc; padding:16px; border-radius:12px; border:1px solid var(--border); margin-bottom:16px;">
+            <div class="form-group" style="margin:0;">
+              <label for="inq-target">توجيه الاستفسار / البلاغ إلى</label>
+              <select id="inq-target" required>
+                <option value="">-- اختر الجهة المستلمة --</option>
+                <option value="area_manager">مشرف القطاع</option>
+                <option value="dept_manager">مدير الإدارة</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0; grid-column: span 2;">
+              <label for="inq-text">نص الاستفسار أو البلاغ</label>
+              <input type="text" id="inq-text" placeholder="اكتب ما تريد الاستفسار عنه أو إبلاغه..." required />
+            </div>
+            <div>
+              <button type="submit" class="btn btn-primary btn-block">📨 إرسال</button>
+            </div>
+          </form>
+
+          <div id="inquiries-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">⏰ تنبيهات وتذكيرات دورية للمشرف</div>
+            <span class="badge badge-warning" id="reminders-count-badge">0 تنبيه مفعل</span>
+          </div>
+
+          <form id="reminder-form" class="form-grid no-print" style="background:#fffbeb; padding:16px; border-radius:12px; border:1px solid #fde68a; margin-bottom:16px;">
+            <div class="form-group" style="margin:0; grid-column: span 2;">
+              <label for="rem-text">نص التنبيه / التذكير للمشرف</label>
+              <input type="text" id="rem-text" placeholder="مثال: تذكير بالمرور على ثلاجات الجزارة والألبان" required />
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label for="rem-type">نوع التوقيت</label>
+              <select id="rem-type" onchange="toggleReminderTypeFields()">
+                <option value="interval">دوري (كل فترة بالدقائق)</option>
+                <option value="time">في وقت محدد يومياً</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0;" id="rem-interval-wrap">
+              <label for="rem-interval">كل كام دقيقة؟</label>
+              <select id="rem-interval">
+                <option value="15">كل 15 دقيقة</option>
+                <option value="30">كل 30 دقيقة</option>
+                <option value="60" selected>كل ساعة (60 دقيقة)</option>
+                <option value="120">كل ساعتين (120 دقيقة)</option>
+                <option value="180">كل 3 ساعات</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0; display:none;" id="rem-time-wrap">
+              <label for="rem-time">الوقت المحدد</label>
+              <input type="time" id="rem-time" value="14:00" />
+            </div>
+            <div>
+              <button type="submit" class="btn btn-primary btn-block">➕ إضافة تنبيه</button>
+            </div>
+          </form>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>نص التنبيه</th>
+                  <th>الموعد / التكرار</th>
+                  <th>الحالة</th>
+                  <th class="no-print">إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="reminders-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== TAB 7: REWARDS, WARNINGS & PENALTIES ===== -->
+      <div id="tab-hr-actions" class="tab-pane">
+        <div class="card no-print">
+          <div class="card-header">
+            <div class="card-title">⭐ توصيات المكافآت والتحذيرات والجزاءات</div>
+            <span class="badge badge-danger">🔒 يُرسل إلى مشرف القطاع فقط</span>
+          </div>
+
+          <form id="hr-action-form" class="form-grid">
+            <div class="form-group" style="margin:0;">
+              <label for="hr-worker">اسم العامل</label>
+              <select id="hr-worker" required>
+                <option value="">-- اختر العامل --</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin:0;">
+              <label for="hr-type">نوع الإجراء</label>
+              <select id="hr-type" required>
+                <option value="مكافأة">🏆 مكافأة</option>
+                <option value="تحذير">⚠️ تحذير</option>
+                <option value="جزاء">🚫 جزاء</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin:0; grid-column: span 2;">
+              <label for="hr-reason">السبب بالتفصيل</label>
+              <input type="text" id="hr-reason" placeholder="اكتب سبب المكافأة أو التحذير أو الجزاء..." required />
+            </div>
+
+            <div>
+              <button type="submit" class="btn btn-primary btn-block">📨 إرسال لمشرف القطاع فقط</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📑 سجل المكافآت والتحذيرات والجزاءات المرسلة لمشرف القطاع</div>
+            <span class="badge badge-purple" id="hr-actions-badge">0 إجراء</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>اسم العامل</th>
+                  <th>الإجراء</th>
+                  <th>السبب</th>
+                  <th>الجهة المستلمة</th>
+                  <th>الحالة</th>
+                  <th>الوقت</th>
+                  <th class="no-print">إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="hr-actions-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== TAB 8: EXPORT REPORT ===== -->
+      <div id="tab-export" class="tab-pane">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📥 تصدير تقرير الوردية أو تقرير اليوم (Excel منظم)</div>
+            <span class="badge badge-success">ملف .xlsx متعدد الأوراق</span>
+          </div>
+
+          <div class="form-grid" style="background:#f8fafc; padding:16px; border-radius:12px; border:1px solid var(--border); margin-bottom:16px;">
+            <div class="form-group" style="margin:0;">
+              <label for="exp-scope">نطاق التقرير</label>
+              <select id="exp-scope" onchange="toggleExportShiftField(); renderExportPreview();">
+                <option value="shift">تقرير وردية محددة</option>
+                <option value="day">تقرير اليوم بالكامل (كل الورديات)</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin:0;" id="exp-shift-wrap">
+              <label for="exp-shift">اختر الوردية</label>
+              <select id="exp-shift" onchange="renderExportPreview()">
+                <option value="الوردية الصباحية">☀️ الوردية الصباحية</option>
+                <option value="الوردية المسائية">🌆 الوردية المسائية</option>
+                <option value="الوردية الليلية">🌙 الوردية الليلية</option>
+                <option value="سهرة تنظيف عميق">✨ سهرة تنظيف عميق</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin:0;">
+              <label for="exp-date-mode">تصفية التاريخ</label>
+              <select id="exp-date-mode" onchange="toggleExportDateField(); renderExportPreview();">
+                <option value="specific">يوم محدد (سابق أو حالي)</option>
+                <option value="all">كل الأيام المحفوظة</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin:0;" id="exp-date-wrap">
+              <label for="exp-date">اختر التاريخ</label>
+              <input type="date" id="exp-date" onchange="onExportDateChange(this.value)" />
+            </div>
+          </div>
+
+          <div style="margin-bottom: 10px; font-size: 13.5px; color: var(--muted);">
+            <strong>الأوراق (Sheets) التي سيتم إنشاؤها تلقائياً داخل ملف الإكسل:</strong>
+          </div>
+
+          <div class="export-preview-grid" id="export-preview-grid"></div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;">
+            <button type="button" class="btn btn-primary" style="padding:13px 26px; font-size:15px;" onclick="exportToExcel()">
+              📥 تحميل شيت Excel منظم (.xlsx)
+            </button>
+            <button type="button" class="btn btn-outline" onclick="window.print()">
+              🖨️ طباعة / حفظ PDF
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav">
+      <div class="mobile-nav-inner">
+        <button class="m-tab active" data-tab="dashboard" onclick="switchTab('dashboard')"><span class="ico">📊</span><span>الرئيسية</span></button>
+        <button class="m-tab" data-tab="consumables" onclick="switchTab('consumables')"><span class="ico">🧴</span><span>المستهلكات</span></button>
+        <button class="m-tab" data-tab="shift" onclick="switchTab('shift')"><span class="ico">👷</span><span>الوردية</span></button>
+        <button class="m-tab" data-tab="machines" onclick="switchTab('machines')"><span class="ico">⚙️</span><span>الماكينات</span></button>
+        <button class="m-tab" data-tab="rounds" onclick="switchTab('rounds')"><span class="ico">📝</span><span>المرور</span></button>
+        <button class="m-tab" data-tab="instructions" onclick="switchTab('instructions')"><span class="ico">📢</span><span>تعليمات</span></button>
+        <button class="m-tab" data-tab="hr-actions" onclick="switchTab('hr-actions')"><span class="ico">⭐</span><span>جزاءات</span></button>
+        <button class="m-tab" data-tab="export" onclick="switchTab('export')"><span class="ico">📥</span><span>تصدير</span></button>
+      </div>
+    </nav>
+  </section>
+
+  <!-- Cloud Sync Modal -->
+  <div id="cloud-modal" class="modal-overlay" onclick="if(event.target===this) closeCloudModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <strong>☁️ إعدادات الربط السحابي (Firebase)</strong>
+        <button class="btn btn-sm" style="background:rgba(255,255,255,0.2); color:#fff;" onclick="closeCloudModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">
+          أدخل بيانات مشروع Firebase الخاص بالفرع لحفظ كل يوم بتاريخه واسترجاعه من أي جهاز أو متصفح.
+        </p>
+        <div class="form-group">
+          <label for="fb-api-key">API Key</label>
+          <input type="text" id="fb-api-key" placeholder="AIzaSy..." />
+        </div>
+        <div class="form-group">
+          <label for="fb-project-id">Project ID</label>
+          <input type="text" id="fb-project-id" placeholder="your-project-id" />
+        </div>
+        <div class="form-group">
+          <label for="fb-db-url">Realtime Database URL (اختياري)</label>
+          <input type="text" id="fb-db-url" placeholder="https://your-project-default-rtdb.firebaseio.com" />
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="saveCloudConfig()">💾 حفظ ومزامنة الآن</button>
+          <button type="button" class="btn btn-outline" onclick="pullFromCloud(true)">⬇️ سحب بيانات التاريخ</button>
+          <button type="button" class="btn btn-danger" onclick="clearCloudConfig()">فصل السحابة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notifications Modal -->
+  <div id="notif-modal" class="modal-overlay" onclick="if(event.target===this) closeNotificationsModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <strong>🔔 مركز الإشعارات والتنبيهات</strong>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-sm" style="background:rgba(255,255,255,0.2); color:#fff;" onclick="markAllNotificationsRead()">تحديد الكل كمقروء</button>
+          <button class="btn btn-sm" style="background:rgba(255,255,255,0.2); color:#fff;" onclick="closeNotificationsModal()">✕</button>
+        </div>
+      </div>
+      <div class="modal-body" id="notif-modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast">تم الحفظ بنجاح</div>
+
+  <script>
+    // ===== SUPERVISOR ACCOUNTS ONLY =====
+    const SUPERVISOR_ACCOUNTS = {
+      "21672": { pass: "1991", name: "عمر أبو شبانة", branch: "فرع دمياط الجديدة" },
+      "6356":  { pass: "8888", name: "أحمد عبد المنعم", branch: "فرع دمياط الجديدة" },
+      "02":    { pass: "02",   name: "مشرف تجريبي", branch: "فرع دمياط الجديدة" }
+    };
+
+    // ===== WORKERS MASTER LIST =====
+    const WORKERS_LIST = [
+      { id: "14258", code: "14258", name: "رضا سمير راشد" },
+      { id: "6319",  code: "6319",  name: "الشحات الشحات عبد الله" },
+      { id: "2945",  code: "2945",  name: "شعبان شحاته سليمان" },
+      { id: "16802", code: "16802", name: "محمد عبد المؤمن تقى" },
+      { id: "17766", code: "17766", name: "أحمد العيسوى محمد" },
+      { id: "NO-CODE-1", code: "بدون كود", name: "أحمد حمدى عبيد" },
+      { id: "26324", code: "26324", name: "محمد عيد الرشيدى" },
+      { id: "3012",  code: "3012",  name: "محمود محمد زكريا" },
+      { id: "3330",  code: "3330",  name: "محمد السيد البدوى" },
+      { id: "23239", code: "23239", name: "محمد عادل أبو يوسف" },
+      { id: "12692", code: "12692", name: "محمد السيد عزت" },
+      { id: "NO-CODE-2", code: "بدون كود", name: "رمضان عرفة القاضي" },
+      { id: "16119", code: "16119", name: "إبراهيم عبده" },
+      { id: "21747", code: "21747", name: "أشرف رمضان عبد الفتاح" },
+      { id: "25119", code: "25119", name: "محمد مسعد عبد الستار" }
+    ];
+
+    function getTodayIsoDate() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function createEmptyDayData() {
+      return {
+        consumables: [],
+        machines: [],
+        shifts: [],
+        currentShiftWorkers: [],
+        rounds: {
+          quickResponses: [],
+          mgmtSupport: [],
+          deptRounds: [],
+          qualityRounds: [],
+          centralVisits: [],
+          cartonTruck: []
+        },
+        instructions: [],
+        inquiries: [],
+        hrActions: [],
+        reminders: [],
+        notifications: []
+      };
+    }
+
+    const STORAGE_KEY = "smart_facility_supervisors_by_date_v1";
+    const CLOUD_CFG_KEY = "smart_facility_cloud_cfg_v1";
+    const SESSION_KEY = "smart_facility_supervisor_session_v1";
+
+    let selectedWorkDate = getTodayIsoDate();
+    let archiveStore = loadArchive();
+    let state = getDayState(selectedWorkDate);
+    let activeShiftGlobal = "الوردية الصباحية";
+
+    function loadArchive() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.days) {
+            if (parsed.activeShift) activeShiftGlobal = parsed.activeShift;
+            return parsed.days;
+          }
+        }
+      } catch (e) {}
+      return {};
+    }
+
+    function getDayState(isoDate) {
+      const base = createEmptyDayData();
+      const existing = archiveStore[isoDate] || {};
+      return {
+        ...base,
+        ...existing,
+        rounds: {
+          ...base.rounds,
+          ...(existing.rounds || {})
+        }
+      };
+    }
+
+    function persistArchiveLocal() {
+      archiveStore[selectedWorkDate] = state;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        activeShift: activeShiftGlobal,
+        days: archiveStore
+      }));
+    }
+
+    function getCloudConfig() {
+      try {
+        const raw = localStorage.getItem(CLOUD_CFG_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+
+    function getRealtimeDbBaseUrl(cfg) {
+      if (!cfg) return "";
+      if (cfg.dbUrl && cfg.dbUrl.trim()) {
+        return cfg.dbUrl.trim().replace(/\/+$/, "");
+      }
+      if (cfg.projectId && cfg.projectId.trim()) {
+        return `https://${cfg.projectId.trim()}-default-rtdb.firebaseio.com`;
+      }
+      return "";
+    }
+
+    function updateCloudStatusPill(text, isOnline) {
+      const el = document.getElementById("cloud-status-pill");
+      if (!el) return;
+      el.textContent = text;
+      el.style.background = isOnline ? "rgba(22, 163, 74, 0.35)" : "rgba(255, 255, 255, 0.16)";
+    }
+
+    async function pushDayToCloud(isoDate, dayObj) {
+      const cfg = getCloudConfig();
+      const baseUrl = getRealtimeDbBaseUrl(cfg);
+      if (!baseUrl) return;
+      try {
+        const authParam = cfg.apiKey ? `?auth=${encodeURIComponent(cfg.apiKey.trim())}` : "";
+        const url = `${baseUrl}/smart_facility_damietta/days/${isoDate}.json${authParam}`;
+        const res = await fetch(url, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(dayObj)
+        });
+        if (res.ok) {
+          updateCloudStatusPill(`☁️ محفوظ سحابياً (${isoDate})`, true);
+        }
+      } catch (e) {
+        updateCloudStatusPill("☁️ تعذر المزامنة (محلي)", false);
+      }
+    }
+
+    async function pullFromCloud(notifyUser = false) {
+      const cfg = getCloudConfig();
+      const baseUrl = getRealtimeDbBaseUrl(cfg);
+      if (!baseUrl) {
+        if (notifyUser) showToast("أدخل إعدادات Firebase أولاً");
+        return;
+      }
+      try {
+        const authParam = cfg.apiKey ? `?auth=${encodeURIComponent(cfg.apiKey.trim())}` : "";
+        const url = `${baseUrl}/smart_facility_damietta/days.json${authParam}`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("fetch failed");
+        const cloudDays = await res.json();
+        if (cloudDays && typeof cloudDays === "object") {
+          Object.keys(cloudDays).forEach(d => {
+            archiveStore[d] = cloudDays[d];
+          });
+          state = getDayState(selectedWorkDate);
+          persistArchiveLocal();
+          renderAll();
+          updateCloudStatusPill("☁️ متصل ومزامن", true);
+          if (notifyUser) showToast("تم سحب وتحديث البيانات السحابية");
+        }
+      } catch (e) {
+        updateCloudStatusPill("☁️ وضع غير متصل", false);
+        if (notifyUser) showToast("تعذر الاتصال بالسحابة، يتم العمل بالنسخة المحلية");
+      }
+    }
+
+    function saveState() {
+      persistArchiveLocal();
+      pushDayToCloud(selectedWorkDate, state);
+    }
+
+    function openCloudModal() {
+      const cfg = getCloudConfig() || {};
+      document.getElementById("fb-api-key").value = cfg.apiKey || "";
+      document.getElementById("fb-project-id").value = cfg.projectId || "";
+      document.getElementById("fb-db-url").value = cfg.dbUrl || "";
+      document.getElementById("cloud-modal").classList.add("show");
+    }
+
+    function closeCloudModal() {
+      document.getElementById("cloud-modal").classList.remove("show");
+    }
+
+    function saveCloudConfig() {
+      const apiKey = document.getElementById("fb-api-key").value.trim();
+      const projectId = document.getElementById("fb-project-id").value.trim();
+      const dbUrl = document.getElementById("fb-db-url").value.trim();
+      if (!projectId && !dbUrl) {
+        showToast("أدخل Project ID أو Database URL");
+        return;
+      }
+      localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify({ apiKey, projectId, dbUrl }));
+      closeCloudModal();
+      pushDayToCloud(selectedWorkDate, state);
+      pullFromCloud(true);
+    }
+
+    function clearCloudConfig() {
+      localStorage.removeItem(CLOUD_CFG_KEY);
+      updateCloudStatusPill("☁️ محلي فقط", false);
+      closeCloudModal();
+      showToast("تم فصل الربط السحابي");
+    }
+
+    async function changeWorkDate(newDate) {
+      if (!newDate) return;
+      persistArchiveLocal();
+      selectedWorkDate = newDate;
+      state = getDayState(newDate);
+      const expDateEl = document.getElementById("exp-date");
+      if (expDateEl) expDateEl.value = newDate;
+      if (getCloudConfig()) {
+        await pullFromCloud(false);
+        state = getDayState(newDate);
+      }
+      renderAll();
+      showToast(`تم الانتقال إلى تاريخ ${newDate}`);
+    }
+
+    function jumpToToday() {
+      const today = getTodayIsoDate();
+      document.getElementById("work-date-input").value = today;
+      changeWorkDate(today);
+    }
+
+    function getCurrentTimeStr() {
+      return new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function setActiveShift(shiftVal) {
+      activeShiftGlobal = shiftVal;
+      const topSel = document.getElementById("active-shift-select");
+      const tabSel = document.getElementById("shift-type");
+      const expSel = document.getElementById("exp-shift");
+      if (topSel) topSel.value = shiftVal;
+      if (tabSel) tabSel.value = shiftVal;
+      if (expSel) expSel.value = shiftVal;
+      saveState();
+      renderExportPreview();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    // ===== CLOCK =====
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("hdr-date").textContent =
+        "📅 " + now.toLocaleDateString("ar-EG", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+      document.getElementById("hdr-time").textContent =
+        "🕒 " + now.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    }
+    setInterval(updateClock, 1000);
+
+    // ===== AUTH =====
+    function getCurrentSession() {
+      try {
+        const raw = localStorage.getItem(SESSION_KEY);
+        if (raw) {
+          const s = JSON.parse(raw);
+          if (s && SUPERVISOR_ACCOUNTS[s.code]) {
+            return {
+              code: s.code,
+              name: SUPERVISOR_ACCOUNTS[s.code].name,
+              branch: SUPERVISOR_ACCOUNTS[s.code].branch
+            };
+          }
+        }
+      } catch (e) {}
+      return { code: "21672", name: "عمر أبو شبانة", branch: "فرع دمياط الجديدة" };
+    }
+
+    document.getElementById("login-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const code = document.getElementById("login-code").value.trim();
+      const pass = document.getElementById("login-pass").value.trim();
+      const err = document.getElementById("login-error");
+
+      if (SUPERVISOR_ACCOUNTS[code] && SUPERVISOR_ACCOUNTS[code].pass === pass) {
+        err.style.display = "none";
+        const session = {
+          code,
+          name: SUPERVISOR_ACCOUNTS[code].name,
+          branch: SUPERVISOR_ACCOUNTS[code].branch
+        };
+        localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+        openApp(session);
+      } else {
+        err.style.display = "block";
+      }
+    });
+
+    function openApp(session) {
+      document.getElementById("hdr-user").textContent = session.name;
+      document.getElementById("hdr-code").textContent = "كود: " + session.code;
+      document.getElementById("hdr-branch").textContent = "📍 " + session.branch;
+      document.getElementById("login-screen").style.display = "none";
+      document.getElementById("app-screen").style.display = "block";
+      updateClock();
+      populateWorkersDropdown();
+      toggleQualityFields();
+      toggleCartonArrivalDate();
+
+      const workDateEl = document.getElementById("work-date-input");
+      if (workDateEl) workDateEl.value = selectedWorkDate;
+      const expDateEl = document.getElementById("exp-date");
+      if (expDateEl) expDateEl.value = selectedWorkDate;
+
+      setActiveShift(activeShiftGlobal || "الوردية الصباحية");
+      toggleExportShiftField();
+      toggleExportDateField();
+      toggleReminderTypeFields();
+
+      if (getCloudConfig()) {
+        updateCloudStatusPill("☁️ جاري المزامنة...", true);
+        pullFromCloud(false);
+      } else {
+        updateCloudStatusPill("☁️ محلي فقط", false);
+      }
+
+      renderAll();
+      startReminderEngine();
+    }
+
+    function logout() {
+      localStorage.removeItem(SESSION_KEY);
+      document.getElementById("login-code").value = "";
+      document.getElementById("login-pass").value = "";
+      document.getElementById("app-screen").style.display = "none";
+      document.getElementById("login-screen").style.display = "flex";
+    }
+
+    function clearCurrentDayData() {
+      if (confirm(`هل تريد تصفير جميع بيانات يوم (${selectedWorkDate})؟`)) {
+        state = createEmptyDayData();
+        saveState();
+        renderAll();
+        showToast(`تم تصفير بيانات يوم ${selectedWorkDate}`);
+      }
+    }
+
+    // ===== TABS =====
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+      document.getElementById("tab-" + tabId).classList.add("active");
+
+      document.querySelectorAll(".nav-tab, .m-tab").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ===== CONSUMABLES =====
+    document.getElementById("consumable-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const item = document.getElementById("cons-item").value;
+      const qty = document.getElementById("cons-qty").value;
+      const unit = document.getElementById("cons-unit").value;
+      const dept = document.getElementById("cons-dept").value;
+      const note = document.getElementById("cons-note").value.trim() || "-";
+      if (!item || !qty || !dept) return;
+
+      state.consumables.unshift({
+        id: Date.now(),
+        item,
+        qty,
+        unit,
+        dept,
+        note,
+        time: getCurrentTimeStr(),
+        shiftType: activeShiftGlobal || "الوردية الصباحية",
+        isoDate: selectedWorkDate
+      });
+      saveState();
+      this.reset();
+      renderAll();
+      showToast("تم تسجيل المستهلك بنجاح");
+    });
+
+    function deleteConsumable(id) {
+      state.consumables = state.consumables.filter(c => c.id !== id);
+      saveState();
+      renderAll();
+      showToast("تم حذف السجل");
+    }
+
+    // ===== SHIFT & WORKERS =====
+    function populateWorkersDropdown() {
+      ["worker-select", "hr-worker"].forEach(elId => {
+        const sel = document.getElementById(elId);
+        if (!sel) return;
+        sel.innerHTML = '<option value="">-- اختر العامل --</option>';
+        WORKERS_LIST.forEach(w => {
+          const opt = document.createElement("option");
+          opt.value = w.id;
+          opt.textContent = `${w.name} (${w.code || w.id})`;
+          sel.appendChild(opt);
+        });
+      });
+    }
+
+    function addWorkerToShift() {
+      const workerId = document.getElementById("worker-select").value;
+      const status = document.getElementById("worker-status").value;
+      if (!workerId) {
+        showToast("من فضلك اختر اسم العامل أولاً");
+        return;
+      }
+
+      const workerObj = WORKERS_LIST.find(w => w.id === workerId);
+      const existingIndex = state.currentShiftWorkers.findIndex(w => w.id === workerId);
+
+      if (existingIndex !== -1) {
+        state.currentShiftWorkers[existingIndex].status = status;
+        showToast(`تم تحديث حالة ${workerObj.name} إلى (${status})`);
+      } else {
+        state.currentShiftWorkers.push({ id: workerObj.id, code: workerObj.code || workerObj.id, name: workerObj.name, status });
+        showToast(`تمت إضافة ${workerObj.name} للوردية`);
+      }
+
+      document.getElementById("worker-select").value = "";
+      saveState();
+      renderCurrentShiftWorkers();
+    }
+
+    function removeWorkerFromShift(workerId) {
+      state.currentShiftWorkers = state.currentShiftWorkers.filter(w => w.id !== workerId);
+      saveState();
+      renderCurrentShiftWorkers();
+    }
+
+    function appendTemplate(text) {
+      const area = document.getElementById("shift-report");
+      area.value = area.value.trim() ? area.value.trim() + "\n" + text : text;
+    }
+
+    function saveShiftRecord() {
+      const shiftType = document.getElementById("shift-type").value;
+      const report = document.getElementById("shift-report").value.trim();
+
+      if (state.currentShiftWorkers.length === 0) {
+        showToast("يرجى إضافة عامل واحد على الأقل للوردية");
+        return;
+      }
+
+      const now = new Date();
+      state.shifts.unshift({
+        id: Date.now(),
+        shiftType,
+        time: getCurrentTimeStr(),
+        date: now.toLocaleDateString("ar-EG"),
+        isoDate: selectedWorkDate,
+        workers: JSON.parse(JSON.stringify(state.currentShiftWorkers)),
+        report: report || "تم استلام الوردية والمرور على الأقسام."
+      });
+
+      state.currentShiftWorkers = [];
+      document.getElementById("shift-report").value = "";
+      saveState();
+      renderAll();
+      showToast("تم اعتماد وحفظ الوردية");
+    }
+
+    function deleteShift(id) {
+      state.shifts = state.shifts.filter(s => s.id !== id);
+      saveState();
+      renderAll();
+      showToast("تم حذف سجل الوردية");
+    }
+
+    // ===== MACHINES =====
+    document.getElementById("machine-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("mach-name").value;
+      const status = document.getElementById("mach-status").value;
+      const ticket = document.getElementById("mach-ticket").value.trim() || "-";
+      const note = document.getElementById("mach-note").value.trim() || "-";
+      if (!name) return;
+
+      state.machines.push({ id: Date.now(), name, status, ticket, note });
+      saveState();
+      this.reset();
+      renderAll();
+      showToast("تم تسجيل الماكينة بنجاح");
+    });
+
+    function updateMachineStatus(id, newStatus) {
+      const m = state.machines.find(x => x.id === id);
+      if (m) {
+        m.status = newStatus;
+        saveState();
+        renderAll();
+        showToast(`تم تحديث حالة "${m.name}" إلى (${newStatus})`);
+      }
+    }
+
+    function updateMachineTicket(id, newTicket) {
+      const m = state.machines.find(x => x.id === id);
+      if (m) {
+        m.ticket = newTicket.trim() || "-";
+        saveState();
+      }
+    }
+
+    function updateMachineNote(id, newNote) {
+      const m = state.machines.find(x => x.id === id);
+      if (m) {
+        m.note = newNote.trim() || "-";
+        saveState();
+      }
+    }
+
+    function deleteMachine(id) {
+      state.machines = state.machines.filter(m => m.id !== id);
+      saveState();
+      renderAll();
+      showToast("تم حذف الماكينة");
+    }
+
+    // ===== ROUNDS REPORT =====
+    function addQuickResponse() {
+      const inp = document.getElementById("quick-response-input");
+      const text = inp.value.trim();
+      if (!text) {
+        showToast("اكتب تفاصيل الاستجابة السريعة أولاً");
+        return;
+      }
+      state.rounds.quickResponses.unshift({ id: Date.now(), text, time: getCurrentTimeStr(), shiftType: activeShiftGlobal || "الوردية الصباحية", isoDate: selectedWorkDate });
+      inp.value = "";
+      saveState();
+      renderAll();
+      showToast("تم تسجيل الاستجابة السريعة");
+    }
+
+    function deleteQuickResponse(id) {
+      state.rounds.quickResponses = state.rounds.quickResponses.filter(x => x.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    function addMgmtSupport() {
+      const inp = document.getElementById("mgmt-support-input");
+      const text = inp.value.trim();
+      if (!text) {
+        showToast("اكتب ملاحظة دعم الإدارة أولاً");
+        return;
+      }
+      state.rounds.mgmtSupport.unshift({ id: Date.now(), text, time: getCurrentTimeStr(), shiftType: activeShiftGlobal || "الوردية الصباحية", isoDate: selectedWorkDate });
+      inp.value = "";
+      saveState();
+      renderAll();
+      showToast("تم تسجيل ملاحظة دعم الإدارة");
+    }
+
+    function deleteMgmtSupport(id) {
+      state.rounds.mgmtSupport = state.rounds.mgmtSupport.filter(x => x.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    document.getElementById("dept-round-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const dept = document.getElementById("round-dept").value;
+      const result = document.getElementById("round-result").value.trim();
+      if (!dept || !result) return;
+
+      state.rounds.deptRounds.unshift({ id: Date.now(), dept, result, time: getCurrentTimeStr(), shiftType: activeShiftGlobal || "الوردية الصباحية", isoDate: selectedWorkDate });
+      this.reset();
+      saveState();
+      renderAll();
+      showToast(`تم تسجيل مرور قسم ${dept}`);
+    });
+
+    function deleteDeptRound(id) {
+      state.rounds.deptRounds = state.rounds.deptRounds.filter(x => x.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    function toggleQualityFields() {
+      const hasCheck = document.getElementById("qual-check").value === "نعم";
+      const hasCommentsEl = document.getElementById("qual-has-comments");
+      const areaEl = document.getElementById("qual-area");
+      const detailsEl = document.getElementById("qual-details");
+
+      if (!hasCheck) {
+        hasCommentsEl.value = "لا";
+        hasCommentsEl.disabled = true;
+        areaEl.value = "-";
+        areaEl.disabled = true;
+        detailsEl.disabled = true;
+        detailsEl.value = "";
+      } else {
+        hasCommentsEl.disabled = false;
+        const hasComments = hasCommentsEl.value === "نعم";
+        areaEl.disabled = !hasComments;
+        detailsEl.disabled = !hasComments;
+        if (!hasComments) {
+          areaEl.value = "-";
+          detailsEl.value = "";
+        }
+      }
+    }
+
+    document.getElementById("quality-round-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const check = document.getElementById("qual-check").value;
+      const hasComments = check === "نعم" ? document.getElementById("qual-has-comments").value : "لا";
+      const area = hasComments === "نعم" ? document.getElementById("qual-area").value : "-";
+      const details = hasComments === "نعم" ? (document.getElementById("qual-details").value.trim() || "-") : "-";
+
+      state.rounds.qualityRounds.unshift({
+        id: Date.now(),
+        check,
+        hasComments,
+        area,
+        details,
+        time: getCurrentTimeStr(),
+        shiftType: activeShiftGlobal || "الوردية الصباحية",
+        isoDate: selectedWorkDate
+      });
+      this.reset();
+      toggleQualityFields();
+      saveState();
+      renderAll();
+      showToast("تم تسجيل مرور الجودة");
+    });
+
+    function deleteQualityRound(id) {
+      state.rounds.qualityRounds = state.rounds.qualityRounds.filter(x => x.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    document.getElementById("central-visit-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const entity = document.getElementById("visit-entity").value;
+      const notes = document.getElementById("visit-notes").value.trim();
+      if (!entity || !notes) return;
+
+      state.rounds.centralVisits.unshift({ id: Date.now(), entity, notes, time: getCurrentTimeStr(), shiftType: activeShiftGlobal || "الوردية الصباحية", isoDate: selectedWorkDate });
+      this.reset();
+      saveState();
+      renderAll();
+      showToast("تم تسجيل الزيارة المركزية");
+    });
+
+    function deleteCentralVisit(id) {
+      state.rounds.centralVisits = state.rounds.centralVisits.filter(x => x.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    function toggleCartonArrivalDate() {
+      const arrived = document.getElementById("carton-arrived").value === "تم الوصول";
+      const arrDateEl = document.getElementById("carton-arr-date");
+      arrDateEl.disabled = !arrived;
+      arrDateEl.required = arrived;
+      if (!arrived) arrDateEl.value = "";
+    }
+
+    document.getElementById("carton-truck-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const arrived = document.getElementById("carton-arrived").value;
+      const reqDate = document.getElementById("carton-req-date").value;
+      const arrDate = arrived === "تم الوصول" ? (document.getElementById("carton-arr-date").value || "-") : "-";
+      if (!reqDate) return;
+
+      state.rounds.cartonTruck.unshift({
+        id: Date.now(),
+        arrived,
+        reqDate,
+        arrDate,
+        time: getCurrentTimeStr(),
+        shiftType: activeShiftGlobal || "الوردية الصباحية",
+        isoDate: selectedWorkDate
+      });
+      this.reset();
+      toggleCartonArrivalDate();
+      saveState();
+      renderAll();
+      showToast("تم تسجيل تقرير عربية محطة الكرتون");
+    });
+
+    function deleteCartonTruck(id) {
+      state.rounds.cartonTruck = state.rounds.cartonTruck.filter(x => x.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    // ===== HELPERS =====
+    function statusBadge(status) {
+      const map = {
+        "حضور": "badge-success", "شغالة": "badge-success", "نعم": "badge-success",
+        "تم الوصول": "badge-success", "لم تصل بعد": "badge-warning", "مكافأة": "badge-success",
+        "تحذير": "badge-warning", "جزاء": "badge-danger", "معتمد": "badge-success",
+        "مرفوض": "badge-danger", "مسجل": "badge-info", "عاجل": "badge-danger",
+        "هام": "badge-warning", "عادي": "badge-info", "تم الرد": "badge-success",
+        "جديد": "badge-warning", "تأخير": "badge-warning", "إذن": "badge-info",
+        "مأمورية": "badge-purple", "إجازة": "badge-muted", "مرضي": "badge-warning",
+        "لا": "badge-muted", "غياب": "badge-danger", "عطل": "badge-warning", "كهنة": "badge-danger"
+      };
+      return `<span class="badge ${map[status] || 'badge-muted'}">${escapeHtml(status)}</span>`;
+    }
+
+    // ===== RENDER FUNCTIONS =====
+    function renderAll() {
+      renderSavedDatesQuick();
+      renderDashboard();
+      renderConsumables();
+      renderCurrentShiftWorkers();
+      renderSavedShifts();
+      renderMachines();
+      renderRounds();
+      renderInstructionsAndInquiries();
+      renderReminders();
+      renderHrActions();
+      renderNotificationsBadge();
+      renderExportPreview();
+    }
+
+    function renderSavedDatesQuick() {
+      const el = document.getElementById("saved-dates-quick");
+      if (!el) return;
+      const dates = Object.keys(archiveStore).sort().reverse().slice(0, 6);
+      if (dates.length === 0) {
+        el.textContent = "لا توجد أيام محفوظة بعد";
+        return;
+      }
+      el.innerHTML = `<span>أيام محفوظة:</span> ` + dates.map(d =>
+        `<button type="button" class="chip" style="padding:3px 9px; font-size:11.5px; ${d === selectedWorkDate ? 'background:var(--primary-light); border-color:var(--primary); font-weight:700;' : ''}" onclick="document.getElementById('work-date-input').value='${d}'; changeWorkDate('${d}')">${d}</button>`
+      ).join("");
+    }
+
+    function renderDashboard() {
+      document.getElementById("stat-consumables").textContent = state.consumables.length;
+
+      const latestWorkers = state.shifts[0] ? state.shifts[0].workers : state.currentShiftWorkers;
+      const presentCount = latestWorkers.filter(w => w.status === "حضور" || w.status === "تأخير").length;
+      document.getElementById("stat-workers").textContent = `${presentCount} / ${WORKERS_LIST.length}`;
+
+      const working = state.machines.filter(m => m.status === "شغالة").length;
+      const broken = state.machines.filter(m => m.status === "عطل").length;
+      const scrap = state.machines.filter(m => m.status === "كهنة").length;
+      document.getElementById("stat-machines").textContent = state.machines.length;
+      document.getElementById("stat-machines-sub").textContent = `${working} شغالة | ${broken} عطل | ${scrap} كهنة`;
+
+      const uniqueDepts = new Set([
+        ...state.consumables.map(c => c.dept),
+        ...state.rounds.deptRounds.map(r => r.dept)
+      ]);
+      document.getElementById("stat-depts").textContent = uniqueDepts.size;
+
+      const totalRounds =
+        state.rounds.quickResponses.length +
+        state.rounds.mgmtSupport.length +
+        state.rounds.deptRounds.length +
+        state.rounds.qualityRounds.length +
+        state.rounds.centralVisits.length +
+        state.rounds.cartonTruck.length;
+      document.getElementById("stat-rounds").textContent = totalRounds;
+
+      const rc = document.getElementById("dash-recent-consumables");
+      if (state.consumables.length === 0) {
+        rc.innerHTML = '<div class="empty-state">لا توجد مستهلكات مسجلة في هذا التاريخ</div>';
+      } else {
+        rc.innerHTML = state.consumables.slice(0, 4).map(c => `
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--border);">
+            <div>
+              <strong>${escapeHtml(c.item)}</strong>
+              <div style="font-size:12px; color:var(--muted);">${escapeHtml(c.dept)} • ${escapeHtml(c.time)}</div>
+            </div>
+            <span class="badge badge-info">${escapeHtml(c.qty)} ${escapeHtml(c.unit)}</span>
+          </div>
+        `).join("");
+      }
+
+      const rs = document.getElementById("dash-recent-shifts");
+      if (state.shifts.length === 0) {
+        rs.innerHTML = '<div class="empty-state">لا توجد ورديات مسجلة في هذا التاريخ</div>';
+      } else {
+        rs.innerHTML = state.shifts.slice(0, 3).map(s => {
+          const p = s.workers.filter(w => w.status === "حضور" || w.status === "تأخير").length;
+          return `
+            <div style="padding:10px 0; border-bottom:1px solid var(--border);">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                <strong>${escapeHtml(s.shiftType)}</strong>
+                <span class="badge badge-success">حضور: ${p} من ${s.workers.length}</span>
+              </div>
+              <div style="font-size:12.5px; color:var(--muted);">${escapeHtml(s.report)}</div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    function renderConsumables() {
+      document.getElementById("cons-count-badge").textContent = `${state.consumables.length} عملية`;
+      const tbody = document.getElementById("consumables-tbody");
+      if (state.consumables.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="empty-state">لم يتم تسجيل أي مستهلكات بعد</td></tr>';
+        return;
+      }
+      tbody.innerHTML = state.consumables.map((c, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${escapeHtml(c.item)}</strong></td>
+          <td><span class="badge badge-info">${escapeHtml(c.qty)} ${escapeHtml(c.unit)}</span></td>
+          <td>${escapeHtml(c.dept)}</td>
+          <td>${escapeHtml(c.time)}</td>
+          <td>${escapeHtml(c.note)}</td>
+          <td class="no-print"><button class="btn btn-danger btn-sm" onclick="deleteConsumable(${c.id})">حذف</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function renderCurrentShiftWorkers() {
+      document.getElementById("current-shift-count").textContent = `${state.currentShiftWorkers.length} عمال`;
+      const tbody = document.getElementById("current-shift-tbody");
+      if (state.currentShiftWorkers.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="empty-state">اختر العامل وحالته من القوائم أعلاه ثم اضغط "إضافة العامل للوردية"</td></tr>';
+        return;
+      }
+      tbody.innerHTML = state.currentShiftWorkers.map((w, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${escapeHtml(w.name)}</strong></td>
+          <td>${escapeHtml(w.code || w.id)}</td>
+          <td>${statusBadge(w.status)}</td>
+          <td class="no-print"><button class="btn btn-danger btn-sm" onclick="removeWorkerFromShift('${w.id}')">حذف</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function renderSavedShifts() {
+      document.getElementById("shifts-count-badge").textContent = `${state.shifts.length} وردية`;
+      const container = document.getElementById("saved-shifts-list");
+      if (state.shifts.length === 0) {
+        container.innerHTML = '<div class="empty-state">لا توجد ورديات معتمدة بعد</div>';
+        return;
+      }
+      container.innerHTML = state.shifts.map(s => `
+        <div style="border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:12px; background:#f8fafc;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <div>
+              <strong style="font-size:15px;">${escapeHtml(s.shiftType)}</strong>
+              <span style="font-size:12px; color:var(--muted); margin-right:8px;">📅 ${escapeHtml(s.isoDate || s.date)} • 🕒 ${escapeHtml(s.time)}</span>
+            </div>
+            <button class="btn btn-danger btn-sm no-print" onclick="deleteShift(${s.id})">حذف</button>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+            ${s.workers.map(w => `<span style="background:#fff; border:1px solid var(--border); padding:4px 10px; border-radius:8px; font-size:12px;">${escapeHtml(w.name)}: ${statusBadge(w.status)}</span>`).join("")}
+          </div>
+          <div style="background:#fff; padding:10px 12px; border-radius:8px; border:1px solid var(--border); font-size:13px;">
+            <strong>تقرير المشرف:</strong> ${escapeHtml(s.report)}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderMachines() {
+      const working = state.machines.filter(m => m.status === "شغالة").length;
+      const broken = state.machines.filter(m => m.status === "عطل").length;
+      const scrap = state.machines.filter(m => m.status === "كهنة").length;
+      document.getElementById("machines-summary-badge").textContent = `شغالة: ${working} | عطل: ${broken} | كهنة: ${scrap}`;
+
+      const tbody = document.getElementById("machines-tbody");
+      if (state.machines.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="empty-state">لا توجد ماكينات مسجلة</td></tr>';
+        return;
+      }
+      tbody.innerHTML = state.machines.map((m, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${escapeHtml(m.name)}</strong></td>
+          <td>${statusBadge(m.status)}</td>
+          <td class="no-print">
+            <select style="padding:6px 10px; font-size:12.5px;" onchange="updateMachineStatus(${m.id}, this.value)">
+              <option value="شغالة" ${m.status === 'شغالة' ? 'selected' : ''}>شغالة</option>
+              <option value="عطل" ${m.status === 'عطل' ? 'selected' : ''}>عطل</option>
+              <option value="كهنة" ${m.status === 'كهنة' ? 'selected' : ''}>كهنة</option>
+            </select>
+          </td>
+          <td><input type="text" value="${escapeHtml(m.ticket || '-')}" style="padding:6px 10px; font-size:12.5px; max-width:110px;" onchange="updateMachineTicket(${m.id}, this.value)" /></td>
+          <td><input type="text" value="${escapeHtml(m.note || '-')}" style="padding:6px 10px; font-size:12.5px;" onchange="updateMachineNote(${m.id}, this.value)" /></td>
+          <td class="no-print"><button class="btn btn-danger btn-sm" onclick="deleteMachine(${m.id})">حذف</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function renderRounds() {
+      const qr = state.rounds.quickResponses;
+      document.getElementById("qr-count-badge").textContent = `${qr.length} تسجيل`;
+      document.getElementById("quick-responses-list").innerHTML = qr.length === 0
+        ? '<div class="empty-state">لا توجد استجابات سريعة مسجلة بعد</div>'
+        : qr.map(item => `
+            <div class="log-item">
+              <div><div>${escapeHtml(item.text)}</div><div class="log-item-meta">🕒 ${escapeHtml(item.time)}</div></div>
+              <button class="btn btn-danger btn-sm no-print" onclick="deleteQuickResponse(${item.id})">حذف</button>
+            </div>
+          `).join("");
+
+      const ms = state.rounds.mgmtSupport;
+      document.getElementById("mgmt-count-badge").textContent = `${ms.length} ملاحظة`;
+      document.getElementById("mgmt-support-list").innerHTML = ms.length === 0
+        ? '<div class="empty-state">لا توجد ملاحظات دعم إدارة مسجلة بعد</div>'
+        : ms.map(item => `
+            <div class="log-item">
+              <div><div>${escapeHtml(item.text)}</div><div class="log-item-meta">🕒 ${escapeHtml(item.time)}</div></div>
+              <button class="btn btn-danger btn-sm no-print" onclick="deleteMgmtSupport(${item.id})">حذف</button>
+            </div>
+          `).join("");
+
+      const dr = state.rounds.deptRounds;
+      document.getElementById("dept-rounds-badge").textContent = `${dr.length} قسم`;
+      document.getElementById("dept-rounds-tbody").innerHTML = dr.length === 0
+        ? '<tr><td colspan="5" class="empty-state">لم يتم تسجيل مرور على أي قسم بعد</td></tr>'
+        : dr.map((item, idx) => `
+            <tr>
+              <td>${idx + 1}</td><td><strong>${escapeHtml(item.dept)}</strong></td><td>${escapeHtml(item.result)}</td><td>${escapeHtml(item.time)}</td>
+              <td class="no-print"><button class="btn btn-danger btn-sm" onclick="deleteDeptRound(${item.id})">حذف</button></td>
+            </tr>
+          `).join("");
+
+      const qrRounds = state.rounds.qualityRounds;
+      document.getElementById("quality-rounds-badge").textContent = `${qrRounds.length} سجل`;
+      document.getElementById("quality-rounds-tbody").innerHTML = qrRounds.length === 0
+        ? '<tr><td colspan="7" class="empty-state">لم يتم تسجيل مرور جودة بعد</td></tr>'
+        : qrRounds.map((item, idx) => `
+            <tr>
+              <td>${idx + 1}</td><td>${statusBadge(item.check)}</td>
+              <td>${item.hasComments === "نعم" ? '<span class="badge badge-warning">نعم</span>' : '<span class="badge badge-muted">لا</span>'}</td>
+              <td><strong>${escapeHtml(item.area)}</strong></td><td>${escapeHtml(item.details)}</td><td>${escapeHtml(item.time)}</td>
+              <td class="no-print"><button class="btn btn-danger btn-sm" onclick="deleteQualityRound(${item.id})">حذف</button></td>
+            </tr>
+          `).join("");
+
+      const cv = state.rounds.centralVisits;
+      document.getElementById("central-visits-badge").textContent = `${cv.length} زيارة`;
+      document.getElementById("central-visits-tbody").innerHTML = cv.length === 0
+        ? '<tr><td colspan="5" class="empty-state">لم يتم تسجيل أي زيارات مركزية بعد</td></tr>'
+        : cv.map((item, idx) => `
+            <tr>
+              <td>${idx + 1}</td><td><strong>${escapeHtml(item.entity)}</strong></td><td>${escapeHtml(item.notes)}</td><td>${escapeHtml(item.time)}</td>
+              <td class="no-print"><button class="btn btn-danger btn-sm" onclick="deleteCentralVisit(${item.id})">حذف</button></td>
+            </tr>
+          `).join("");
+
+      const ct = state.rounds.cartonTruck || [];
+      document.getElementById("carton-truck-badge").textContent = `${ct.length} سجل`;
+      document.getElementById("carton-truck-tbody").innerHTML = ct.length === 0
+        ? '<tr><td colspan="6" class="empty-state">لم يتم تسجيل بيانات عربية محطة الكرتون بعد</td></tr>'
+        : ct.map((item, idx) => `
+            <tr>
+              <td>${idx + 1}</td><td>${statusBadge(item.arrived)}</td><td>${escapeHtml(item.reqDate)}</td><td>${escapeHtml(item.arrDate)}</td><td>${escapeHtml(item.time)}</td>
+              <td class="no-print"><button class="btn btn-danger btn-sm" onclick="deleteCartonTruck(${item.id})">حذف</button></td>
+            </tr>
+          `).join("");
+    }
+
+    // ===== EXPORT BY DATE (PREVIOUS OR CURRENT DAY) =====
+    function toggleExportShiftField() {
+      const isShift = document.getElementById("exp-scope").value === "shift";
+      document.getElementById("exp-shift-wrap").style.display = isShift ? "block" : "none";
+    }
+
+    function toggleExportDateField() {
+      const isSpecific = document.getElementById("exp-date-mode").value === "specific";
+      document.getElementById("exp-date-wrap").style.display = isSpecific ? "block" : "none";
+    }
+
+    async function onExportDateChange(dateVal) {
+      if (dateVal && dateVal !== selectedWorkDate) {
+        document.getElementById("work-date-input").value = dateVal;
+        await changeWorkDate(dateVal);
+      } else {
+        renderExportPreview();
+      }
+    }
+
+    function getDayDataForExport(isoDate) {
+      const dayObj = archiveStore[isoDate] || (isoDate === selectedWorkDate ? state : createEmptyDayData());
+      const base = createEmptyDayData();
+      return {
+        ...base,
+        ...dayObj,
+        rounds: { ...base.rounds, ...(dayObj.rounds || {}) }
+      };
+    }
+
+    function getFilteredExportData() {
+      const scope = document.getElementById("exp-scope").value;
+      const selectedShift = document.getElementById("exp-shift").value;
+      const dateMode = document.getElementById("exp-date-mode").value;
+      const selectedDate = document.getElementById("exp-date").value || selectedWorkDate;
+
+      const targetDates = dateMode === "all"
+        ? Object.keys(archiveStore).sort()
+        : [selectedDate];
+
+      const matchShift = (recShift) => scope === "day" || (recShift || activeShiftGlobal) === selectedShift;
+
+      let consumables = [];
+      let savedShifts = [];
+      let workersRows = [];
+      let machines = [];
+      let deptRounds = [];
+      let quickResponses = [];
+      let mgmtSupport = [];
+      let qualityRounds = [];
+      let centralVisits = [];
+      let cartonTruck = [];
+      let hrActions = [];
+      let instructions = [];
+      let inquiries = [];
+
+      targetDates.forEach(dKey => {
+        const dObj = getDayDataForExport(dKey);
+        (dObj.consumables || []).filter(c => matchShift(c.shiftType)).forEach(c => consumables.push({ ...c, isoDate: c.isoDate || dKey }));
+        (dObj.shifts || []).filter(s => matchShift(s.shiftType)).forEach(s => {
+          savedShifts.push({ ...s, isoDate: s.isoDate || dKey });
+          (s.workers || []).forEach(w => {
+            workersRows.push({
+              shiftType: s.shiftType,
+              id: w.code || w.id,
+              name: w.name,
+              status: w.status,
+              date: s.isoDate || s.date || dKey,
+              time: s.time || "-"
+            });
+          });
+        });
+        if (dKey === selectedWorkDate && (dObj.currentShiftWorkers || []).length > 0 && matchShift(activeShiftGlobal)) {
+          dObj.currentShiftWorkers.forEach(w => {
+            workersRows.push({
+              shiftType: activeShiftGlobal + " (جاري التسجيل)",
+              id: w.code || w.id,
+              name: w.name,
+              status: w.status,
+              date: dKey,
+              time: getCurrentTimeStr()
+            });
+          });
+        }
+        (dObj.machines || []).forEach(m => machines.push({ ...m, isoDate: dKey }));
+        (dObj.rounds.deptRounds || []).filter(r => matchShift(r.shiftType)).forEach(r => deptRounds.push({ ...r, isoDate: dKey }));
+        (dObj.rounds.quickResponses || []).filter(r => matchShift(r.shiftType)).forEach(r => quickResponses.push({ ...r, isoDate: dKey }));
+        (dObj.rounds.mgmtSupport || []).filter(r => matchShift(r.shiftType)).forEach(r => mgmtSupport.push({ ...r, isoDate: dKey }));
+        (dObj.rounds.qualityRounds || []).filter(r => matchShift(r.shiftType)).forEach(r => qualityRounds.push({ ...r, isoDate: dKey }));
+        (dObj.rounds.centralVisits || []).filter(r => matchShift(r.shiftType)).forEach(r => centralVisits.push({ ...r, isoDate: dKey }));
+        (dObj.rounds.cartonTruck || []).filter(r => matchShift(r.shiftType)).forEach(r => cartonTruck.push({ ...r, isoDate: dKey }));
+        (dObj.hrActions || []).forEach(h => hrActions.push({ ...h, isoDate: h.isoDate || dKey }));
+        (dObj.instructions || []).forEach(x => instructions.push({ ...x, isoDate: x.isoDate || dKey }));
+        (dObj.inquiries || []).forEach(q => inquiries.push({ ...q, isoDate: q.isoDate || dKey }));
+      });
+
+      return {
+        scope, selectedShift, dateMode, selectedDate,
+        consumables, savedShifts, workersRows, machines,
+        deptRounds, quickResponses, mgmtSupport, qualityRounds,
+        centralVisits, cartonTruck, hrActions, instructions, inquiries
+      };
+    }
+
+    function renderExportPreview() {
+      const grid = document.getElementById("export-preview-grid");
+      if (!grid) return;
+      const d = getFilteredExportData();
+
+      const cards = [
+        { name: "1. ملخص التقرير", count: d.savedShifts.length, desc: "بيانات الفرع والمشرف وتقارير الوردية" },
+        { name: "2. صرف المواد والمستهلكات", count: d.consumables.length, desc: "المادة، الكمية، الوحدة، القسم" },
+        { name: "3. عمال الوردية", count: d.workersRows.length, desc: "أسماء العمال وحالات الحضور" },
+        { name: "4. الماكينات", count: d.machines.length, desc: "حالة الماكينات وأرقام البلاغات" },
+        { name: "5. المرور على الأقسام", count: d.deptRounds.length, desc: "نتائج المرور على أقسام الماركت" },
+        { name: "6. الاستجابات ودعم الإدارة", count: d.quickResponses.length + d.mgmtSupport.length, desc: "الاستجابات السريعة وملاحظات الدعم" },
+        { name: "7. الجودة والزيارات", count: d.qualityRounds.length + d.centralVisits.length, desc: "لفات التحقق والزيارات المركزية" },
+        { name: "8. عربية الكرتون", count: d.cartonTruck.length, desc: "حالة وتواريخ طلب ووصول العربية" },
+        { name: "9. المكافآت والجزاءات", count: d.hrActions.length, desc: "المكافآت والتحذيرات والجزاءات" },
+        { name: "10. التعليمات والاستفسارات", count: d.instructions.length + d.inquiries.length, desc: "التعليمات والاستفسارات المسجلة" }
+      ];
+
+      grid.innerHTML = cards.map(c => `
+        <div class="export-sheet-box">
+          <div class="sheet-name">${c.name}</div>
+          <div class="sheet-count">${c.count} <span style="font-size:12px; font-weight:600; color:var(--muted);">سجل</span></div>
+          <div class="sheet-desc">${c.desc}</div>
+        </div>
+      `).join("");
+    }
+
+    function xmlEscape(val) {
+      return String(val == null ? "" : val)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+    }
+
+    function colIndexToLetter(idx) {
+      let letter = "", n = idx + 1;
+      while (n > 0) {
+        let rem = (n - 1) % 26;
+        letter = String.fromCharCode(65 + rem) + letter;
+        n = Math.floor((n - 1) / 26);
+      }
+      return letter;
+    }
+
+    function buildWorksheetXml(title, headers, rows, colWidths) {
+      const colCount = Math.max(headers.length, 1);
+      const lastCol = colIndexToLetter(colCount - 1);
+      let colsXml = "<cols>";
+      for (let i = 0; i < colCount; i++) {
+        const w = (colWidths && colWidths[i]) ? colWidths[i] : 22;
+        colsXml += `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`;
+      }
+      colsXml += "</cols>";
+
+      let rowsXml = `<row r="1" ht="28" customHeight="1"><c r="A1" t="inlineStr" s="1"><is><t>${xmlEscape(title)}</t></is></c>`;
+      for (let c = 1; c < colCount; c++) rowsXml += `<c r="${colIndexToLetter(c)}1" s="1"/>`;
+      rowsXml += `</row><row r="2" ht="24" customHeight="1">`;
+      headers.forEach((h, idx) => {
+        rowsXml += `<c r="${colIndexToLetter(idx)}2" t="inlineStr" s="2"><is><t>${xmlEscape(h)}</t></is></c>`;
+      });
+      rowsXml += `</row>`;
+
+      if (!rows || rows.length === 0) {
+        rowsXml += `<row r="3" ht="22" customHeight="1"><c r="A3" t="inlineStr" s="3"><is><t>لا توجد بيانات مسجلة في هذا القسم</t></is></c>`;
+        for (let c = 1; c < colCount; c++) rowsXml += `<c r="${colIndexToLetter(c)}3" s="3"/>`;
+        rowsXml += `</row>`;
+      } else {
+        rows.forEach((r, rIdx) => {
+          const excelRow = rIdx + 3;
+          const styleId = (rIdx % 2 === 1) ? 4 : 3;
+          rowsXml += `<row r="${excelRow}" ht="21" customHeight="1">`;
+          for (let c = 0; c < colCount; c++) {
+            const val = r[c] == null ? "" : r[c];
+            rowsXml += `<c r="${colIndexToLetter(c)}${excelRow}" t="inlineStr" s="${styleId}"><is><t>${xmlEscape(val)}</t></is></c>`;
+          }
+          rowsXml += `</row>`;
+        });
+      }
+
+      const mergeXml = colCount > 1 ? `<mergeCells count="1"><mergeCell ref="A1:${lastCol}1"/></mergeCells>` : "";
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <sheetViews><sheetView workbookViewId="0" rightToLeft="1"/></sheetViews>
+  <sheetFormatPr defaultRowHeight="20"/>
+  ${colsXml}<sheetData>${rowsXml}</sheetData>${mergeXml}
+</worksheet>`;
+    }
+
+    const CRC_TABLE = (() => {
+      const t = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        t[i] = c >>> 0;
+      }
+      return t;
+    })();
+
+    function crc32(bytes) {
+      let crc = 0xFFFFFFFF;
+      for (let i = 0; i < bytes.length; i++) crc = CRC_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+      return (crc ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function createZipBlob(files) {
+      const encoder = new TextEncoder();
+      const localParts = [], centralParts = [];
+      let offset = 0;
+      files.forEach(file => {
+        const nameBytes = encoder.encode(file.name);
+        const dataBytes = encoder.encode(file.content);
+        const crc = crc32(dataBytes);
+        const size = dataBytes.length;
+
+        const lh = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(lh.buffer);
+        lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true);
+        lv.setUint32(14, crc, true); lv.setUint32(18, size, true); lv.setUint32(22, size, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lh.set(nameBytes, 30);
+        localParts.push(lh, dataBytes);
+
+        const ch = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(ch.buffer);
+        cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true); cv.setUint32(16, crc, true); cv.setUint32(20, size, true);
+        cv.setUint32(24, size, true); cv.setUint16(28, nameBytes.length, true); cv.setUint32(42, offset, true);
+        ch.set(nameBytes, 46);
+        centralParts.push(ch);
+        offset += lh.length + dataBytes.length;
+      });
+
+      const centralSize = centralParts.reduce((s, p) => s + p.length, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, files.length, true);
+      ev.setUint16(10, files.length, true); ev.setUint32(12, centralSize, true); ev.setUint32(16, offset, true);
+
+      return new Blob([...localParts, ...centralParts, eocd], {
+        type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      });
+    }
+
+    function buildXlsxBlob(sheets) {
+      const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <fonts count="3">
+    <font><sz val="11"/><name val="Calibri"/></font>
+    <font><b/><sz val="13"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>
+    <font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>
+  </fonts>
+  <fills count="5">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF0F766E"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF115E59"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFF1F5F9"/></patternFill></fill>
+  </fills>
+  <borders count="2">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+    <border>
+      <left style="thin"><color rgb="FFCBD5E1"/></left><right style="thin"><color rgb="FFCBD5E1"/></right>
+      <top style="thin"><color rgb="FFCBD5E1"/></top><bottom style="thin"><color rgb="FFCBD5E1"/></bottom><diagonal/>
+    </border>
+  </borders>
+  <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+  <cellXfs count="5">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+    <xf numFmtId="0" fontId="1" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="2" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="4" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center" wrapText="1"/></xf>
+  </cellXfs>
+</styleSheet>`;
+
+      let contentTypesOverrides = `<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>`;
+      let workbookSheetsXml = "", workbookRelsXml = "";
+      const zipFiles = [];
+
+      sheets.forEach((sh, i) => {
+        const idx = i + 1;
+        const safeName = sh.name.replace(/[\\/?*[\]:]/g, "").slice(0, 31);
+        contentTypesOverrides += `\n  <Override PartName="/xl/worksheets/sheet${idx}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`;
+        workbookSheetsXml += `<sheet name="${xmlEscape(safeName)}" sheetId="${idx}" r:id="rId${idx}"/>`;
+        workbookRelsXml += `<Relationship Id="rId${idx}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${idx}.xml"/>`;
+        zipFiles.push({ name: `xl/worksheets/sheet${idx}.xml`, content: buildWorksheetXml(sh.title, sh.headers, sh.rows, sh.widths) });
+      });
+
+      const styleRelId = `rId${sheets.length + 1}`;
+      workbookRelsXml += `<Relationship Id="${styleRelId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>`;
+
+      zipFiles.unshift(
+        { name: "[Content_Types].xml", content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>${contentTypesOverrides}</Types>` },
+        { name: "_rels/.rels", content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>` },
+        { name: "xl/workbook.xml", content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${workbookSheetsXml}</sheets></workbook>` },
+        { name: "xl/_rels/workbook.xml.rels", content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${workbookRelsXml}</Relationships>` },
+        { name: "xl/styles.xml", content: stylesXml }
+      );
+
+      return createZipBlob(zipFiles);
+    }
+
+    function exportToExcel() {
+      const d = getFilteredExportData();
+      const session = getCurrentSession();
+      const scopeLabel = d.scope === "shift" ? d.selectedShift : "تقرير اليوم بالكامل (كل الورديات)";
+      const dateLabel = d.dateMode === "all" ? "كل الأيام المحفوظة" : d.selectedDate;
+
+      const summaryRows = [
+        ["اسم الفرع", session.branch],
+        ["المشرف المسؤول", session.name],
+        ["كود المشرف", session.code],
+        ["نطاق التقرير", scopeLabel],
+        ["تاريخ التقرير", dateLabel],
+        ["وقت استخراج التقرير", getCurrentTimeStr()],
+        ["إجمالي عمليات صرف المواد", d.consumables.length],
+        ["إجمالي عمال الوردية المسجلين", d.workersRows.length],
+        ["إجمالي الماكينات", d.machines.length],
+        ["عدد جولات المرور على الأقسام", d.deptRounds.length],
+        ["عدد الاستجابات السريعة", d.quickResponses.length],
+        ["عدد ملاحظات دعم الإدارة", d.mgmtSupport.length],
+        ["عدد سجلات مرور الجودة", d.qualityRounds.length],
+        ["عدد الزيارات المركزية", d.centralVisits.length],
+        ["عدد سجلات عربية محطة الكرتون", d.cartonTruck.length]
+      ];
+      d.savedShifts.forEach(s => {
+        summaryRows.push([`تقرير المشرف (${s.isoDate || ""} - ${s.shiftType} - ${s.time})`, s.report]);
+      });
+
+      const consRows = d.consumables.map((c, idx) => [idx + 1, c.isoDate || "-", c.item, c.qty, c.unit, c.dept, c.shiftType || "-", c.time, c.note]);
+      const workerSheetRows = d.workersRows.map((w, idx) => [idx + 1, w.shiftType, w.id, w.name, w.status, w.date, w.time]);
+      const machRows = d.machines.map((m, idx) => [idx + 1, m.isoDate || "-", m.name, m.status, m.ticket || "-", m.note || "-"]);
+      const deptRows = d.deptRounds.map((r, idx) => [idx + 1, r.isoDate || "-", r.dept, r.result, r.shiftType || "-", r.time]);
+      const respRows = [
+        ...d.quickResponses.map(x => [x.isoDate || "-", "استجابة سريعة", x.text, x.shiftType || "-", x.time]),
+        ...d.mgmtSupport.map(x => [x.isoDate || "-", "دعم الإدارة", x.text, x.shiftType || "-", x.time])
+      ].map((item, idx) => [idx + 1, ...item]);
+
+      const qualVisitRows = [
+        ...d.qualityRounds.map(q => [q.isoDate || "-", "مرور الجودة", `لفة تحقق: ${q.check} | كومنتات: ${q.hasComments}`, q.area, q.details, q.shiftType || "-", q.time]),
+        ...d.centralVisits.map(v => [v.isoDate || "-", "زيارة مركزية", v.entity, "-", v.notes, v.shiftType || "-", v.time])
+      ].map((row, idx) => [idx + 1, ...row]);
+
+      const cartonRows = d.cartonTruck.map((c, idx) => [idx + 1, c.isoDate || "-", c.arrived, c.reqDate, c.arrDate, c.shiftType || "-", c.time]);
+
+      const sheets = [
+        { name: "ملخص التقرير", title: `ملخص التقرير — ${scopeLabel} (${dateLabel})`, headers: ["البند", "البيان / القيمة"], rows: summaryRows, widths: [32, 52] },
+        { name: "صرف المواد والمستهلكات", title: `سجل صرف المواد والمستهلكات — ${dateLabel}`, headers: ["م", "التاريخ", "اسم المادة", "الكمية", "الوحدة", "القسم", "الوردية", "الوقت", "ملاحظات"], rows: consRows, widths: [6, 14, 34, 12, 12, 22, 20, 14, 28] },
+        { name: "عمال الوردية", title: `حضور وحالات عمال الوردية — ${dateLabel}`, headers: ["م", "الوردية", "كود العامل", "اسم العامل", "الحالة", "التاريخ", "الوقت"], rows: workerSheetRows, widths: [6, 22, 14, 28, 16, 16, 14] },
+        { name: "الماكينات", title: `حالة الماكينات والمعدات — ${dateLabel}`, headers: ["م", "التاريخ", "اسم الماكينة", "الحالة", "رقم البلاغ", "سبب العطل / ملاحظات"], rows: machRows, widths: [6, 14, 30, 14, 16, 38] },
+        { name: "المرور على الأقسام", title: `نتائج المرور على أقسام الماركت — ${dateLabel}`, headers: ["م", "التاريخ", "القسم", "نتيجة المرور", "الوردية", "الوقت"], rows: deptRows, widths: [6, 14, 24, 44, 20, 14] },
+        { name: "الاستجابات ودعم الإدارة", title: `الاستجابات السريعة وملاحظات دعم الإدارة — ${dateLabel}`, headers: ["م", "التاريخ", "التصنيف", "التفاصيل", "الوردية", "الوقت"], rows: respRows, widths: [6, 14, 20, 48, 20, 14] },
+        { name: "الجودة والزيارات المركزية", title: `مرور الجودة والزيارات المركزية — ${dateLabel}`, headers: ["م", "التاريخ", "النوع", "البيان / الجهة", "المكان بالماركت", "التفاصيل / الملاحظات", "الوردية", "الوقت"], rows: qualVisitRows, widths: [6, 14, 18, 30, 22, 38, 20, 14] },
+        { name: "عربية محطة الكرتون", title: `تقرير عربية محطة الكرتون — ${dateLabel}`, headers: ["م", "التاريخ", "وصول عربية تحميل الكارتون", "تاريخ طلب العربية", "تاريخ وصول العربية", "الوردية", "وقت التسجيل"], rows: cartonRows, widths: [6, 14, 26, 20, 20, 20, 14] },
+        { name: "المكافآت والجزاءات", title: "سجل المكافآت والتحذيرات والجزاءات", headers: ["م", "كود العامل", "اسم العامل", "الإجراء", "السبب", "الجهة المستلمة", "الحالة", "التاريخ والوقت"], rows: d.hrActions.map((h, i) => [i + 1, h.workerId, h.workerName, h.type, h.reason, h.targetLabel, h.status, `${h.isoDate || ""} ${h.time || ""}`]), widths: [6, 14, 26, 14, 40, 20, 22, 22] },
+        { name: "التعليمات والاستفسارات", title: "سجل التعليمات والاستفسارات", headers: ["م", "النوع", "الجهة", "الموضوع / النص", "الحالة", "الوقت"], rows: [
+          ...d.instructions.map(x => ["تعليمة", x.senderName || "الإدارة", `${x.title}: ${x.body}`, `أهمية: ${x.priority}`, x.time]),
+          ...d.inquiries.map(q => ["استفسار", `إلى: ${q.targetLabel}`, q.text, q.status || "مسجل", q.time])
+        ].map((r, i) => [i + 1, ...r]), widths: [6, 18, 28, 44, 24, 14] }
+      ];
+
+      const blob = buildXlsxBlob(sheets);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const safeShiftName = d.scope === "shift" ? d.selectedShift.replace(/\s+/g, "_") : "تقرير_اليوم";
+      const safeDate = d.dateMode === "all" ? "كل_الأيام" : d.selectedDate;
+      a.href = url;
+      a.download = `تقرير_${safeShiftName}_${safeDate}.xlsx`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast("تم تحميل شيت الإكسل المنظم بنجاح");
+    }
+
+    // ===== NOTIFICATIONS CENTER =====
+    function playNotificationBeep() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.35);
+      } catch (e) {}
+    }
+
+    function pushNotification(title, body) {
+      state.notifications.unshift({ id: Date.now() + Math.floor(Math.random() * 1000), title, body, time: getCurrentTimeStr(), read: false });
+      saveState();
+      renderNotificationsBadge();
+    }
+
+    function renderNotificationsBadge() {
+      const badge = document.getElementById("notif-badge");
+      if (!badge) return;
+      const unread = (state.notifications || []).filter(n => !n.read).length;
+      badge.textContent = unread;
+      badge.classList.toggle("show", unread > 0);
+    }
+
+    function openNotificationsModal() {
+      const list = state.notifications || [];
+      const body = document.getElementById("notif-modal-body");
+      body.innerHTML = list.length === 0
+        ? '<div class="empty-state">لا توجد إشعارات حالياً</div>'
+        : list.map(n => `
+            <div class="notif-item ${n.read ? '' : 'unread'}">
+              <div class="notif-item-top"><strong style="font-size:13.5px;">${escapeHtml(n.title)}</strong><span style="font-size:11.5px; color:var(--muted);">🕒 ${escapeHtml(n.time)}</span></div>
+              <div style="font-size:13px; color:var(--text);">${escapeHtml(n.body)}</div>
+            </div>
+          `).join("");
+      document.getElementById("notif-modal").classList.add("show");
+    }
+
+    function closeNotificationsModal() { document.getElementById("notif-modal").classList.remove("show"); }
+
+    function markAllNotificationsRead() {
+      (state.notifications || []).forEach(n => { n.read = true; });
+      saveState();
+      renderNotificationsBadge();
+      openNotificationsModal();
+      showToast("تم تحديد جميع الإشعارات كمقروءة");
+    }
+
+    // ===== INSTRUCTIONS & INQUIRIES =====
+    function acknowledgeInstruction(id) {
+      const session = getCurrentSession();
+      const inst = state.instructions.find(x => x.id === id);
+      if (!inst) return;
+      if (!inst.acknowledgedBy) inst.acknowledgedBy = [];
+      if (!inst.acknowledgedBy.includes(session.name)) {
+        inst.acknowledgedBy.push(session.name);
+        saveState();
+        renderAll();
+        showToast("تم تأكيد الاستلام");
+      }
+    }
+
+    document.getElementById("inquiry-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const session = getCurrentSession();
+      const targetRole = document.getElementById("inq-target").value;
+      const text = document.getElementById("inq-text").value.trim();
+      if (!targetRole || !text) return;
+
+      const targetLabel = targetRole === "area_manager" ? "مشرف القطاع" : "مدير الإدارة";
+      state.inquiries.unshift({
+        id: Date.now(), senderName: session.name, senderCode: session.code, branch: session.branch,
+        targetRole, targetLabel, text, status: "مسجل", time: getCurrentTimeStr(), isoDate: selectedWorkDate
+      });
+      this.reset();
+      saveState();
+      renderAll();
+      showToast(`تم تسجيل الاستفسار الموجه إلى ${targetLabel}`);
+    });
+
+    function deleteInquiry(id) {
+      state.inquiries = state.inquiries.filter(x => x.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    function renderInstructionsAndInquiries() {
+      const session = getCurrentSession();
+      const instList = state.instructions || [];
+      document.getElementById("inst-count-badge").textContent = `${instList.length} تعليمة`;
+      document.getElementById("instructions-list").innerHTML = instList.length === 0
+        ? '<div class="empty-state">لا توجد تعليمات مسجلة حالياً</div>'
+        : instList.map(inst => {
+            const cls = inst.priority === "عاجل" ? "urgent" : (inst.priority === "هام" ? "important" : "");
+            const acked = (inst.acknowledgedBy || []).includes(session.name);
+            return `
+              <div class="inst-card ${cls}">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+                  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"><strong style="font-size:15px;">${escapeHtml(inst.title)}</strong>${statusBadge(inst.priority || "عادي")}</div>
+                  <span style="font-size:12px; color:var(--muted);">🕒 ${escapeHtml(inst.time)}</span>
+                </div>
+                <div style="font-size:13.5px; margin-bottom:10px;">${escapeHtml(inst.body)}</div>
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                  <div style="font-size:12px; color:var(--muted);">${acked ? '✅ تم تأكيد الاستلام' : 'بانتظار تأكيد الاستلام'}</div>
+                  <div class="no-print">${!acked ? `<button class="btn btn-primary btn-sm" onclick="acknowledgeInstruction(${inst.id})">✅ تأكيد الاستلام</button>` : ''}</div>
+                </div>
+              </div>
+            `;
+          }).join("");
+
+      const inqList = state.inquiries || [];
+      document.getElementById("inq-count-badge").textContent = `${inqList.length} استفسار`;
+      document.getElementById("inquiries-list").innerHTML = inqList.length === 0
+        ? '<div class="empty-state">لا توجد استفسارات أو بلاغات مسجلة بعد</div>'
+        : inqList.map(q => `
+            <div class="inst-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+                <div><span class="badge badge-purple">إلى: ${escapeHtml(q.targetLabel)}</span><span style="font-size:12px; color:var(--muted); margin-right:6px;">من: ${escapeHtml(q.senderName)}</span></div>
+                <div style="display:flex; align-items:center; gap:8px;">${statusBadge(q.status || "مسجل")}<span style="font-size:12px; color:var(--muted);">🕒 ${escapeHtml(q.time)}</span><button class="btn btn-danger btn-sm no-print" onclick="deleteInquiry(${q.id})">حذف</button></div>
+              </div>
+              <div style="font-size:14px; font-weight:600;">${escapeHtml(q.text)}</div>
+            </div>
+          `).join("");
+    }
+
+    // ===== SCHEDULED & PERIODIC REMINDERS =====
+    let reminderTimerHandle = null;
+
+    function toggleReminderTypeFields() {
+      const type = document.getElementById("rem-type")?.value || "interval";
+      const intWrap = document.getElementById("rem-interval-wrap");
+      const timeWrap = document.getElementById("rem-time-wrap");
+      if (intWrap) intWrap.style.display = type === "interval" ? "block" : "none";
+      if (timeWrap) timeWrap.style.display = type === "time" ? "block" : "none";
+    }
+
+    document.getElementById("reminder-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const text = document.getElementById("rem-text").value.trim();
+      const type = document.getElementById("rem-type").value;
+      const intervalMin = parseInt(document.getElementById("rem-interval").value, 10) || 60;
+      const timeOfDay = document.getElementById("rem-time").value || "14:00";
+      if (!text) return;
+
+      state.reminders.unshift({
+        id: Date.now(), text, type,
+        intervalMin: type === "interval" ? intervalMin : 0,
+        timeOfDay: type === "time" ? timeOfDay : "",
+        enabled: true, lastTriggered: Date.now(), lastTriggeredDate: ""
+      });
+      this.reset();
+      toggleReminderTypeFields();
+      saveState();
+      renderReminders();
+      showToast("تم إضافة التنبيه المجدول بنجاح");
+    });
+
+    function toggleReminderEnabled(id) {
+      const r = state.reminders.find(x => x.id === id);
+      if (r) { r.enabled = !r.enabled; saveState(); renderReminders(); }
+    }
+
+    function deleteReminder(id) {
+      state.reminders = state.reminders.filter(x => x.id !== id);
+      saveState();
+      renderReminders();
+    }
+
+    function triggerReminderAlert(rem) {
+      const banner = document.getElementById("reminder-banner");
+      const txt = document.getElementById("reminder-banner-text");
+      if (banner && txt) { txt.textContent = rem.text; banner.classList.add("show"); }
+      playNotificationBeep();
+      pushNotification("⏰ تنبيه دوري مجدول", rem.text);
+      showToast("⏰ " + rem.text);
+    }
+
+    function testReminderNow(id) {
+      const r = state.reminders.find(x => x.id === id);
+      if (r) triggerReminderAlert(r);
+    }
+
+    function dismissReminderBanner() {
+      const banner = document.getElementById("reminder-banner");
+      if (banner) banner.classList.remove("show");
+    }
+
+    function startReminderEngine() {
+      if (reminderTimerHandle) clearInterval(reminderTimerHandle);
+      reminderTimerHandle = setInterval(() => {
+        const now = new Date(), nowMs = now.getTime();
+        const hhmm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+        const today = getTodayIsoDate();
+        let changed = false;
+
+        (state.reminders || []).forEach(r => {
+          if (!r.enabled) return;
+          if (r.type === "time") {
+            if (r.timeOfDay === hhmm && r.lastTriggeredDate !== today) {
+              r.lastTriggeredDate = today; changed = true; triggerReminderAlert(r);
+            }
+          } else if (r.type === "interval" && r.intervalMin > 0) {
+            const last = r.lastTriggered || 0;
+            if (last === 0) { r.lastTriggered = nowMs; changed = true; }
+            else if ((nowMs - last) >= r.intervalMin * 60 * 1000) { r.lastTriggered = nowMs; changed = true; triggerReminderAlert(r); }
+          }
+        });
+        if (changed) saveState();
+      }, 15000);
+    }
+
+    function renderReminders() {
+      const list = state.reminders || [];
+      const activeCount = list.filter(r => r.enabled).length;
+      document.getElementById("reminders-count-badge").textContent = `${activeCount} تنبيه مفعل`;
+
+      const tbody = document.getElementById("reminders-tbody");
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="empty-state">لا توجد تنبيهات مجدولة بعد</td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.map((r, idx) => `
+        <tr>
+          <td>${idx + 1}</td><td><strong>${escapeHtml(r.text)}</strong></td>
+          <td>${r.type === "time" ? `يومياً الساعة ${escapeHtml(r.timeOfDay)}` : `كل ${r.intervalMin} دقيقة`}</td>
+          <td>${r.enabled ? '<span class="badge badge-success">مفعّل</span>' : '<span class="badge badge-muted">متوقف</span>'}</td>
+          <td class="no-print" style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="testReminderNow(${r.id})">🔔 تجربة الآن</button>
+            <button class="btn btn-secondary btn-sm" onclick="toggleReminderEnabled(${r.id})">${r.enabled ? 'إيقاف' : 'تفعيل'}</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteReminder(${r.id})">حذف</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    // ===== HR ACTIONS =====
+    document.getElementById("hr-action-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const session = getCurrentSession();
+      const workerId = document.getElementById("hr-worker").value;
+      const type = document.getElementById("hr-type").value;
+      const reason = document.getElementById("hr-reason").value.trim();
+      if (!workerId || !reason) return;
+
+      const workerObj = WORKERS_LIST.find(w => w.id === workerId);
+      state.hrActions.unshift({
+        id: Date.now(), workerId: workerObj.code || workerObj.id, workerName: workerObj.name,
+        type, reason, targetLabel: "مشرف القطاع فقط", status: "مسجل",
+        senderName: session.name, time: getCurrentTimeStr(), isoDate: selectedWorkDate
+      });
+      this.reset();
+      saveState();
+      renderAll();
+      showToast(`تم تسجيل طلب (${type}) لمشرف القطاع فقط`);
+    });
+
+    function deleteHrAction(id) {
+      state.hrActions = state.hrActions.filter(x => x.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    function renderHrActions() {
+      const list = state.hrActions || [];
+      document.getElementById("hr-actions-badge").textContent = `${list.length} إجراء`;
+      const tbody = document.getElementById("hr-actions-tbody");
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="empty-state">لم يتم تسجيل أي مكافآت أو تحذيرات أو جزاءات بعد</td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.map((h, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${escapeHtml(h.workerName)}</strong> <span style="font-size:11.5px; color:var(--muted);">(${escapeHtml(h.workerId)})</span></td>
+          <td>${statusBadge(h.type)}</td><td>${escapeHtml(h.reason)}</td>
+          <td><span class="badge badge-purple">مشرف القطاع فقط</span></td>
+          <td>${statusBadge(h.status)}</td><td>${escapeHtml(h.time)}</td>
+          <td class="no-print"><button class="btn btn-danger btn-sm" onclick="deleteHrAction(${h.id})">حذف</button></td>
+        </tr>
+      `).join("");
+    }
+
+    // Auto-restore session if logged in
+    (function init() {
+      try {
+        const savedSession = localStorage.getItem(SESSION_KEY);
+        if (savedSession) {
+          const parsed = JSON.parse(savedSession);
+          if (parsed && SUPERVISOR_ACCOUNTS[parsed.code]) {
+            openApp({
+              code: parsed.code,
+              name: SUPERVISOR_ACCOUNTS[parsed.code].name,
+              branch: SUPERVISOR_ACCOUNTS[parsed.code].branch
+            });
+          } else {
+            localStorage.removeItem(SESSION_KEY);
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
